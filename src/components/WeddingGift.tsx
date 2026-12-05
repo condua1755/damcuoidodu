@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Check, Copy, QrCode, X } from 'lucide-react';
-import { BANK_GIFTS, BankGiftInfo } from '../data/weddingData';
-import { copyToClipboard } from '../utils/clipboard';
-import { SectionHeading } from './SectionHeading';
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { Check, Copy, QrCode, X } from "lucide-react";
+import { BANK_GIFTS, BankGiftInfo } from "../data/weddingData";
+import { copyToClipboard } from "../utils/clipboard";
+import { SectionHeading } from "./SectionHeading";
 
 interface WeddingGiftProps {
   onToast: (message: string) => void;
@@ -25,12 +25,21 @@ function DeterministicQrGraphic({ seed }: { seed: string }) {
         const isOuter = lr === 0 || lr === 6 || lc === 0 || lc === 6;
         const isInner = lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4;
         grid.push(isOuter || isInner);
-      } else if ((r === 7 && c < 8) || (c === 7 && r < 8) || (r === 7 && c >= cells - 8) || (c === cells - 8 && r < 8) || (r === cells - 8 && c < 8) || (c === 7 && r >= cells - 8)) {
+      } else if (
+        (r === 7 && c < 8) ||
+        (c === 7 && r < 8) ||
+        (r === 7 && c >= cells - 8) ||
+        (c === cells - 8 && r < 8) ||
+        (r === cells - 8 && c < 8) ||
+        (c === 7 && r >= cells - 8)
+      ) {
         grid.push(false);
       } else if (r === 6 || c === 6) {
         grid.push((r + c) % 2 === 0);
       } else {
-        const hash = (seed.charCodeAt((r * 7 + c * 13) % seed.length) + r * 31 + c * 17) % 7;
+        const hash =
+          (seed.charCodeAt((r * 7 + c * 13) % seed.length) + r * 31 + c * 17) %
+          7;
         grid.push(hash === 0 || hash === 2 || hash === 5);
       }
     }
@@ -80,16 +89,16 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
   useEffect(() => {
     if (!activeQr) return;
     const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         setActiveQr(null);
       }
     };
-    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [activeQr]);
 
@@ -106,7 +115,7 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
         copyTimerRef.current = null;
       }, 2400);
     } else {
-      onToast('Không thể sao chép tự động, vui lòng chọn số tài khoản.');
+      onToast("Không thể sao chép tự động, vui lòng chọn số tài khoản.");
     }
   };
 

@@ -68,6 +68,33 @@ export const WEDDING_IMAGES = {
   proposal: '/src/assets/images/story_proposal_1796437812770.jpg',
   ceremony: '/src/assets/images/gallery_ceremony_1796437812501.jpg',
   thankYou: '/src/assets/images/thank_you_evening_1796437811929.jpg',
+  memory1: '/src/assets/images/memory_1.jpg',
+  memory2: '/src/assets/images/memory_2.jpg',
+  memory3: '/src/assets/images/memory_3.jpg',
+  memory4: '/src/assets/images/memory_4.jpg',
+  memory5: '/src/assets/images/memory_5.jpg',
+  memory6: '/src/assets/images/memory_6.jpg',
+  memory7: '/src/assets/images/memory_7.jpg',
+  memory8: '/src/assets/images/memory_8.jpg',
+  memory9: '/src/assets/images/memory_9.jpg',
+  memory10: '/src/assets/images/memory_10.jpg',
+  memory11: '/src/assets/images/memory_11.jpg',
+  memory12: '/src/assets/images/memory_12.jpg',
+  memory13: '/src/assets/images/memory_13.jpg',
+  memory14: '/src/assets/images/memory_14.jpg',
+  memory15: '/src/assets/images/memory_15.jpg',
+  memory16: '/src/assets/images/memory_16.jpg',
+  memory17: '/src/assets/images/memory_17.jpg',
+  memory18: '/src/assets/images/memory_18.jpg',
+  memory19: '/src/assets/images/memory_19.jpg',
+  memory20: '/src/assets/images/memory_20.jpg',
+  memory21: '/src/assets/images/memory_21.jpg',
+  memory22: '/src/assets/images/memory_22.jpg',
+  memory23: '/src/assets/images/memory_23.jpg',
+  memory24: '/src/assets/images/memory_24.jpg',
+  memory25: '/src/assets/images/memory_25.jpg',
+  memory26: '/src/assets/images/memory_26.jpg',
+
 } as const;
 
 export const COUPLE_INFO = {
@@ -78,28 +105,28 @@ export const COUPLE_INFO = {
     roleDesc:
       'Dịu dàng, tinh tế và luôn mang nắng ấm đến mọi không gian bằng tình yêu hoa cỏ và nghệ thuật.',
     parents: {
-      father: 'Ông Võ Văn Minh',
-      mother: 'Bà Nguyễn Thị Thanh Xuân',
-      address: 'Số 48 Đường Lê Lợi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh',
+      father: 'Ông Võ Thanh Phong',
+      mother: 'Bà Nguyễn Kim Soa',
+      address: 'Ấp long tả, xã Long Khánh, tỉnh Đồng Tháp',
       weddingDate: 'Thứ Bảy, 19 . 12 . 2026',
     },
     portrait: WEDDING_IMAGES.bride,
   },
   groom: {
-    shortName: 'Đăng Đờ Dư',
-    fullName: 'Đăng Đờ Dư',
+    shortName: 'Đờ Dư',
+    fullName: 'Đặng Đờ Dư',
     title: 'Chú Rể',
     roleDesc:
       'Chân thành, điềm tĩnh và luôn dành trọn vẹn sự trân quý cho gia đình nhỏ cùng những lời hứa lâu bền.',
     parents: {
-      father: 'Ông Đăng Văn Hùng',
-      mother: 'Bà Lê Thị Ngọc Lan',
-      address: 'Số 126 Đường Trần Hưng Đạo, Phường Mỹ Bình, TP. Long Xuyên, An Giang',
+      father: 'Ông Đặng Đờ Guôl',
+      mother: 'Bà Nguyễn Thị Tuốt',
+      address: 'Ấp long tả, xã Long Khánh, tỉnh Đồng Tháp',
       weddingDate: 'Chủ Nhật, 20 . 12 . 2026',
     },
     portrait: WEDDING_IMAGES.groom,
   },
-  monogram: 'T&D',
+  monogram: 'D&T',
   brideWeddingDateIso: '2026-12-19T10:30:00+07:00',
   brideWeddingEndIso: '2026-12-19T14:30:00+07:00',
   groomWeddingDateIso: '2026-12-20T11:00:00+07:00',
@@ -119,11 +146,12 @@ export const CEREMONY_VENUES: CeremonyVenueInfo[] = [
     timeLabel: '10:30 — Đón khách · 11:30 — Khai tiệc',
     isoStart: COUPLE_INFO.brideWeddingDateIso,
     isoEnd: COUPLE_INFO.brideWeddingEndIso,
-    address: 'Số 48 Đường Lê Lợi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh',
+    address: 'Ấp long tả, xã Long Khánh, tỉnh Đồng Tháp',
     note: 'Tổ chức thân mật tại Tư gia Nhà Gái với không gian hoa tươi và đón tiếp chu đáo.',
     mapsUrl:
-      'https://maps.google.com/?q=48+Le+Loi+Ben+Nghe+Quan+1+Ho+Chi+Minh',
-    coordinatesLabel: '10.7731° N · 106.7014° E',
+    "https://www.google.com/maps/dir/?api=1&destination=10.805648%2C105.284702",
+    coordinatesLabel: "10.805648, 105.284702",
+
   },
   {
     id: 'groom',
@@ -134,11 +162,11 @@ export const CEREMONY_VENUES: CeremonyVenueInfo[] = [
     timeLabel: '11:00 — Đón khách · 12:00 — Khai tiệc',
     isoStart: COUPLE_INFO.groomWeddingDateIso,
     isoEnd: COUPLE_INFO.groomWeddingEndIso,
-    address: 'Số 126 Đường Trần Hưng Đạo, Phường Mỹ Bình, TP. Long Xuyên, An Giang',
+    address: 'Ấp long tả, xã Long Khánh, tỉnh Đồng Tháp',
     note: 'Tổ chức ấm cúng tại Tư gia Nhà Trai, có khu vực đỗ xe rộng rãi ngay trước cổng.',
     mapsUrl:
-      'https://maps.google.com/?q=126+Tran+Hung+Dao+My+Binh+Long+Xuyen+An+Giang',
-    coordinatesLabel: '10.3864° N · 105.4352° E',
+    "https://www.google.com/maps/dir/?api=1&destination=10.814029%2C105.307656",
+    coordinatesLabel: "10.814029, 105.307656",
   },
 ];
 
@@ -222,7 +250,7 @@ export const LOVE_STORY: StoryChapter[] = [
     title: 'Lời Cầu Hôn Giữa Ánh Hoàng Hôn',
     location: 'Cầu gỗ ven hồ lúc chạng vạng',
     description:
-      'Khi mặt trời dần khuất sau rặng thông, Đăng Đờ Dư quỳ gối trao chiếc nhẫn nhỏ — và Kim Thư gật đầu trong giọt nước mắt hạnh phúc.',
+      'Khi mặt trời dần khuất sau rặng thông, Đặng Đờ Dư quỳ gối trao chiếc nhẫn nhỏ — và Kim Thư gật đầu trong giọt nước mắt hạnh phúc.',
     image: WEDDING_IMAGES.hero,
     imageFocus: 'object-center',
   },
@@ -232,61 +260,76 @@ export const LOVE_STORY: StoryChapter[] = [
     title: 'Chương Mới Mang Tên Gia Đình',
     location: 'Tư gia hai họ',
     description:
-      'Tháng 12 này, hai bên gia đình chính thức kết thông gia, chứng giám cho hành trình trăm năm của Võ Nguyễn Kim Thư và Đăng Đờ Dư.',
+      'Tháng 12 này, hai bên gia đình chính thức kết thông gia, chứng giám cho hành trình trăm năm của Võ Nguyễn Kim Thư và Đặng Đờ Dư.',
     image: WEDDING_IMAGES.thankYou,
     imageFocus: 'object-center',
   },
 ];
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
+
   {
-    id: 'g-1',
-    src: WEDDING_IMAGES.hero,
-    title: 'Khúc Dạo Đầu Trong Nhà Kính',
-    caption: 'Khoảnh khắc nắng vàng xuyên qua vòm hoa hồng trắng và khăn voan lụa.',
-    aspect: 'wide',
-    objectPosition: 'center',
-  },
-  {
-    id: 'g-2',
-    src: WEDDING_IMAGES.bride,
-    title: 'Nét Dịu Dàng Ban Mai',
-    caption: 'Cô dâu Kim Thư trong thiết kế váy cưới satin cổ điển cùng hoa lan trắng.',
-    aspect: 'portrait',
-    objectPosition: 'top',
-  },
-  {
-    id: 'g-3',
-    src: WEDDING_IMAGES.groom,
-    title: 'Chờ Đợi Giờ Khắc Thiêng Liêng',
-    caption: 'Chú rể Đăng Đờ Dư bên khung cửa vòm gỗ cổ điển trước giờ đón dâu.',
-    aspect: 'portrait',
-    objectPosition: 'top',
-  },
-  {
-    id: 'g-4',
-    src: WEDDING_IMAGES.proposal,
-    title: 'Hoàng Hôn Hồ Tuyền Lâm',
-    caption: 'Bộ ảnh kỷ niệm tại Đà Lạt — nơi lưu giữ lời hứa trăm năm.',
+    id: 'g-7',
+    src: WEDDING_IMAGES.memory1,
+    title: 'Kỷ Niệm 1',
+    caption: 'Khoảnh khắc đáng nhớ trong hành trình yêu thương.',
     aspect: 'square',
     objectPosition: 'center',
   },
   {
-    id: 'g-5',
-    src: WEDDING_IMAGES.ceremony,
-    title: 'Không Gian Ánh Nến & Hoa Hồng',
-    caption: 'Bàn tiệc tinh giản với nến cao, pha lê và khăn trải champagne.',
+    id: 'g-8',
+    src: WEDDING_IMAGES.memory2,
+    title: 'Kỷ Niệm 2',
+    caption: 'Những nụ cười và ánh mắt trao nhau.',
     aspect: 'square',
     objectPosition: 'center',
   },
   {
-    id: 'g-6',
-    src: WEDDING_IMAGES.thankYou,
-    title: 'Điệu Nhảy Dưới Ánh Đèn Đêm',
-    caption: 'Khoảnh khắc First Dance ấm áp dưới ngàn ánh đèn lung linh cùng người thân.',
-    aspect: 'wide',
+    id: 'g-9',
+    src: WEDDING_IMAGES.memory3,
+    title: 'Kỷ Niệm 3',
+    caption: 'Những khoảnh khắc giản dị nhưng đầy ý nghĩa.',
+    aspect: 'square',
     objectPosition: 'center',
   },
+  {
+    id: "g-10",
+    src: WEDDING_IMAGES.memory4,
+    title: "Ánh Mắt Trao Lời Yêu",
+    caption: "Một ánh nhìn dịu dàng, thay cho ngàn lời muốn nói.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+
+
+  {
+    id: "g-21",
+    src: WEDDING_IMAGES.memory15,
+    title: "Cùng Nhau Qua Tháng Năm",
+    caption: "Mong rằng những khoảnh khắc đẹp sẽ còn tiếp nối trên chặng đường dài.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+
+  {
+    id: "g-23",
+    src: WEDDING_IMAGES.memory17,
+    title: "Nụ Cười Ngày Hạnh Phúc",
+    caption: "Niềm vui được nhân đôi khi có những người thân yêu cùng sẻ chia.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+
+
+  {
+    id: "g-26",
+    src: WEDDING_IMAGES.memory20,
+    title: "Mãi Là Ngày Đặc Biệt",
+    caption: "Một kỷ niệm đẹp sẽ luôn ở lại trong trái tim của hai chúng mình.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+  
 ];
 
 export const DRESS_CODE = [
@@ -320,7 +363,7 @@ export const BANK_GIFTS: BankGiftInfo[] = [
     bankName: 'Techcombank · CN Sài Gòn',
     accountNumber: '19036842105018',
     branch: 'TP. Hồ Chí Minh',
-    note: 'Nội dung: Tên bạn + Chúc mừng Kim Thư & Đăng Đờ Dư',
+    note: 'Nội dung: Tên bạn + Chúc mừng Kim Thư & Đặng Đờ Dư',
   },
   {
     id: 'groom-bank',
@@ -329,7 +372,7 @@ export const BANK_GIFTS: BankGiftInfo[] = [
     bankName: 'Vietcombank · CN An Giang',
     accountNumber: '0011004589210',
     branch: 'An Giang',
-    note: 'Nội dung: Tên bạn + Chúc mừng Đăng Đờ Dư & Kim Thư',
+    note: 'Nội dung: Tên bạn + Chúc mừng Đặng Đờ Dư & Kim Thư',
   },
 ];
 
@@ -339,7 +382,7 @@ export const INITIAL_GUESTBOOK: GuestbookEntry[] = [
     author: 'Gia đình Anh Tuấn & Chị Lan',
     relation: 'Người thân Nhà Gái',
     message:
-      'Chúc hai em Kim Thư và Đăng Đờ Dư trăm năm hạnh phúc, luôn yêu thương, thấu hiểu và đồng hành cùng nhau trên mọi nẻo đường.',
+      'Chúc hai em Kim Thư và Đặng Đờ Dư trăm năm hạnh phúc, luôn yêu thương, thấu hiểu và đồng hành cùng nhau trên mọi nẻo đường.',
     createdAt: '2026-12-01T09:15:00Z',
   },
   {
@@ -347,7 +390,7 @@ export const INITIAL_GUESTBOOK: GuestbookEntry[] = [
     author: 'Phạm Gia Huy',
     relation: 'Bạn thân của Chú Rể',
     message:
-      'Ngưỡng mộ hành trình của Đăng Đờ Dư và Kim Thư từ những ngày đầu tới hôm nay. Chúc hai bạn có hai ngày lễ cưới thật rộn ràng niềm vui!',
+      'Ngưỡng mộ hành trình của Đặng Đờ Dư và Kim Thư từ những ngày đầu tới hôm nay. Chúc hai bạn có hai ngày lễ cưới thật rộn ràng niềm vui!',
     createdAt: '2026-12-02T14:40:00Z',
   },
   {
@@ -355,7 +398,59 @@ export const INITIAL_GUESTBOOK: GuestbookEntry[] = [
     author: 'Ngọc Diệp',
     relation: 'Bạn thân Cô Dâu',
     message:
-      'Chúc cô dâu Kim Thư xinh đẹp luôn rạng rỡ, bình an và mãi giữ nụ cười hạnh phúc bên chú rể Đăng Đờ Dư.',
+      'Chúc cô dâu Kim Thư xinh đẹp luôn rạng rỡ, bình an và mãi giữ nụ cười hạnh phúc bên chú rể Đặng Đờ Dư.',
     createdAt: '2026-12-03T18:20:00Z',
   },
 ];
+
+
+export const PRESET_WISHES = [
+  {
+    id: "warm",
+    category: "ẤM ÁP",
+    title: "Mãi mãi đồng hành",
+    description: "Một lời chúc chân thành dành cho hành trình mới.",
+    message:
+      "Chúc Kim Thư và Đờ Dư trăm năm hạnh phúc, luôn yêu thương, thấu hiểu và đồng hành cùng nhau trên mọi chặng đường. Mong rằng mỗi ngày bên nhau đều là một ngày ngập tràn niềm vui và bình yên!",
+  },
+  {
+    id: "elegant",
+    category: "TRANG TRỌNG",
+    title: "Trăm năm viên mãn",
+    description: "Tinh tế, lịch thiệp và đầy ý nghĩa.",
+    message:
+      "Xin gửi đến Kim Thư và Đờ Dư những lời chúc phúc tốt đẹp nhất. Chúc hai bạn xây dựng một mái ấm tràn đầy yêu thương, luôn thuận hòa, hạnh phúc và cùng nhau tận hưởng một cuộc sống viên mãn!",
+  },
+  {
+    id: "friend",
+    category: "BẠN BÈ",
+    title: "Hạnh phúc nhé!",
+    description: "Tự nhiên, gần gũi dành cho những người bạn.",
+    message:
+      "Cuối cùng ngày đặc biệt cũng đến rồi! Chúc hai bạn luôn hạnh phúc, lúc nào cũng vui vẻ và mãi dành cho nhau những điều tốt đẹp nhất. Mong rằng ngôi nhà nhỏ của hai bạn sẽ luôn tràn ngập tiếng cười!",
+  },
+  {
+    id: "cheerful",
+    category: "VUI TƯƠI",
+    title: "Nhà luôn đầy ắp tiếng cười",
+    description: "Tươi vui, trẻ trung và đầy năng lượng.",
+    message:
+      "Chúc mừng ngày trọng đại của Kim Thư và Đờ Dư! Chúc hai bạn yêu nhau thật lâu, cười với nhau thật nhiều, cùng nhau khám phá những điều thú vị và biến mỗi ngày bình thường thành một ngày đáng nhớ!",
+  },
+  {
+    id: "short",
+    category: "NGẮN GỌN",
+    title: "Một đời bình yên",
+    description: "Ít lời nhưng chứa đựng nhiều tình cảm.",
+    message:
+      "Chúc Kim Thư và Đờ Dư một đời thương nhau, một nhà bình yên, vạn ngày hạnh phúc. Chúc mừng hạnh phúc hai bạn!",
+  },
+  {
+    id: "poetic",
+    category: "LÃNG MẠN",
+    title: "Cùng nhau viết tiếp câu chuyện",
+    description: "Một lời chúc nhẹ nhàng và sâu lắng.",
+    message:
+      "Từ hôm nay, hai trái tim cùng chung một nhịp đập, hai hành trình cùng viết nên một câu chuyện. Chúc Kim Thư và Đờ Dư luôn nắm chặt tay nhau, cùng đi qua những mùa vui buồn và gìn giữ tình yêu theo năm tháng!",
+  },
+] as const;

@@ -86,7 +86,7 @@ async function startServer() {
       typeof req.body?.keywords === 'string' ? req.body.keywords.trim().slice(0, 160) : '';
 
     const contextParts = [
-      'Hãy viết một lời chúc mừng đám cưới bằng tiếng Việt cho cô dâu Võ Nguyễn Kim Thư (Kim Thư) và chú rể Đăng Đờ Dư.',
+      'Hãy viết một lời chúc mừng đám cưới cho cô dâu Võ Nguyễn Kim Thư và chú rể Đặng Đờ Dư.',
       'Hai ngày cưới diễn ra tại tư gia hai họ: Lễ Vu Quy 19/12/2026 và Lễ Tân Hôn 20/12/2026.',
       `Phong cách mong muốn: ${toneStyle}.`,
     ];

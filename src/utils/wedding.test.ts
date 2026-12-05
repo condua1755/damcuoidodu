@@ -51,7 +51,7 @@ test('buildMonthGrid builds December 2026 Monday-first grid with 19 and 20 on Sa
 
 test('buildIcsContent produces valid VCALENDAR with escaped metadata', () => {
   const ics = buildIcsContent({
-    title: 'Lễ Cưới Võ Nguyễn Kim Thư & Đăng Đờ Dư',
+    title: 'Lễ Cưới Võ Nguyễn Kim Thư & Đặng Đờ Dư',
     description: 'Lễ Vu Quy 19/12/2026 & Lễ Tân Hôn 20/12/2026.',
     location: 'Tư gia Nhà Gái & Tư gia Nhà Trai',
     startIso: '2026-12-19T10:30:00+07:00',
@@ -60,7 +60,7 @@ test('buildIcsContent produces valid VCALENDAR with escaped metadata', () => {
 
   assert.match(ics, /^BEGIN:VCALENDAR/);
   assert.match(ics, /BEGIN:VEVENT/);
-  assert.match(ics, /SUMMARY:Lễ Cưới Võ Nguyễn Kim Thư & Đăng Đờ Dư/);
+  assert.match(ics, /SUMMARY:Lễ Cưới Võ Nguyễn Kim Thư & Đặng Đờ Dư/);
   assert.match(ics, /END:VCALENDAR$/);
 });
 
@@ -101,7 +101,7 @@ test('validateGuestbook checks required author and message length', () => {
   const valid = validateGuestbook({
     author: 'Trần Quốc Bảo',
     relation: 'Đồng nghiệp',
-    message: 'Chúc Kim Thư và Đăng Đờ Dư luôn rạng rỡ và viên mãn!',
+    message: 'Chúc Kim Thư và Đặng Đờ Dư luôn rạng rỡ và viên mãn!',
   });
   assert.equal(valid.valid, true);
 });

@@ -1,18 +1,18 @@
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { Menu, X } from "lucide-react";
 
 interface NavbarProps {
   onNavigate: (sectionId: string) => void;
 }
 
 const NAV_ITEMS = [
-  { id: 'schedule', label: 'Lịch trình' },
-  { id: 'location', label: 'Địa điểm' },
-  { id: 'story', label: 'Câu chuyện' },
-  { id: 'gallery', label: 'Album ảnh' },
-  { id: 'guestbook', label: 'Lưu bút' },
-  { id: 'gift', label: 'Mừng cưới' },
+  { id: "schedule", label: "Lịch trình" },
+  { id: "location", label: "Địa điểm" },
+  { id: "story", label: "Câu chuyện" },
+  { id: "gallery", label: "Album ảnh" },
+  { id: "guestbook", label: "Lưu bút" },
+  { id: "gift", label: "Mừng cưới" },
 ];
 
 export function Navbar({ onNavigate }: NavbarProps) {
@@ -44,23 +44,23 @@ export function Navbar({ onNavigate }: NavbarProps) {
     };
 
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         setMobileOpen(false);
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
   const handleLinkClick = (id: string) => {
-    setActiveId(id === 'hero' ? null : id);
+    setActiveId(id === "hero" ? null : id);
     setMobileOpen(false);
     onNavigate(id);
   };
@@ -69,8 +69,8 @@ export function Navbar({ onNavigate }: NavbarProps) {
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
         scrolled
-          ? 'border-b border-[#E5DAC9] bg-[#FAF7F2]/92 backdrop-blur-md'
-          : 'bg-gradient-to-b from-[#17120E]/82 via-[#17120E]/45 to-transparent'
+          ? "border-b border-[#E5DAC9] bg-[#FAF7F2]/92 backdrop-blur-md"
+          : "bg-gradient-to-b from-[#17120E]/82 via-[#17120E]/45 to-transparent"
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-6 sm:py-3.5">
@@ -79,17 +79,20 @@ export function Navbar({ onNavigate }: NavbarProps) {
           href="#hero"
           onClick={(e) => {
             e.preventDefault();
-            handleLinkClick('hero');
+            handleLinkClick("hero");
           }}
           className={`font-display text-lg font-semibold tracking-wide whitespace-nowrap shrink-0 transition-colors sm:text-xl ${
-            scrolled ? 'text-[#2A221B]' : 'text-[#FAF7F2]'
+            scrolled ? "text-[#2A221B]" : "text-[#FAF7F2]"
           }`}
         >
-          Kim Thư &amp; Đăng Đờ Dư
+          Đờ Dư &amp; Kim Thư
         </a>
 
         {/* Zone 2: Concise single-line nav links in DOM order */}
-        <nav aria-label="Điều hướng chính" className="hidden items-center gap-5 lg:gap-6 md:flex">
+        <nav
+          aria-label="Điều hướng chính"
+          className="hidden items-center gap-5 lg:gap-6 md:flex"
+        >
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -103,11 +106,11 @@ export function Navbar({ onNavigate }: NavbarProps) {
                 className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
                   scrolled
                     ? isActive
-                      ? 'text-[#2A221B]'
-                      : 'text-[#6C5F53] hover:text-[#2A221B]'
+                      ? "text-[#2A221B]"
+                      : "text-[#6C5F53] hover:text-[#2A221B]"
                     : isActive
-                    ? 'text-[#FAF7F2]'
-                    : 'text-[#FAF7F2]/80 hover:text-[#FAF7F2]'
+                      ? "text-[#FAF7F2]"
+                      : "text-[#FAF7F2]/80 hover:text-[#FAF7F2]"
                 }`}
               >
                 {item.label}
@@ -116,7 +119,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
                     layoutId="nav-active-underline"
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                     className={`absolute right-0 -bottom-0.5 left-0 h-px ${
-                      scrolled ? 'bg-[#8A6533]' : 'bg-[#DFC59B]'
+                      scrolled ? "bg-[#8A6533]" : "bg-[#DFC59B]"
                     }`}
                   />
                 )}
@@ -127,7 +130,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
 
         {/* Zone 3: 1 primary CTA + mobile drawer toggle */}
         <div className="flex items-center gap-2 shrink-0 sm:gap-3">
-          <button
+          {/* <button
             type="button"
             onClick={() => handleLinkClick('rsvp')}
             className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wider whitespace-nowrap shrink-0 transition-all duration-200 active:scale-[0.98] sm:px-4 sm:py-2 ${
@@ -138,20 +141,24 @@ export function Navbar({ onNavigate }: NavbarProps) {
           >
             <span className="sm:hidden">RSVP</span>
             <span className="hidden sm:inline">Xác nhận tham dự</span>
-          </button>
+          </button> */}
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
+            aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
             aria-expanded={mobileOpen}
             className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full md:hidden ${
               scrolled
-                ? 'text-[#2A221B] hover:bg-[#EAE0D0]/60'
-                : 'text-[#FAF7F2] hover:bg-white/10'
+                ? "text-[#2A221B] hover:bg-[#EAE0D0]/60"
+                : "text-[#FAF7F2] hover:bg-white/10"
             }`}
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
         </div>
       </div>

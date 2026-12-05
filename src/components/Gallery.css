@@ -1,0 +1,262 @@
+/* =====================================================
+   LUXURY 3D WEDDING GALLERY
+===================================================== */
+
+.gallery-stage {
+  width: 100%;
+  padding-top: clamp(10px, 2vh, 24px);
+  padding-bottom: 12px;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+
+/* =====================================================
+   SWIPER MAIN
+===================================================== */
+
+.wedding-coverflow {
+  width: 100%;
+  overflow: visible !important;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  padding: 15px 0 24px;
+}
+
+.wedding-coverflow .swiper-wrapper {
+  align-items: center;
+  transform-style: preserve-3d;
+}
+
+.wedding-coverflow .swiper-slide {
+  width: min(72vw, 34svh, 370px);
+  height: auto;
+  flex-shrink: 0;
+
+  opacity: 0.66;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+
+  transition:
+    opacity 850ms ease,
+    filter 850ms ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Active slide */
+
+.wedding-coverflow .swiper-slide-active {
+  z-index: 5;
+  opacity: 1;
+  filter: none;
+}
+
+/* Side slides */
+
+.wedding-coverflow .swiper-slide-prev,
+.wedding-coverflow .swiper-slide-next {
+  opacity: 0.82;
+  filter: brightness(0.94) saturate(0.92);
+}
+
+/* Far slides */
+
+.wedding-coverflow
+  .swiper-slide:not(.swiper-slide-active):not(.swiper-slide-prev):not(
+    .swiper-slide-next
+  ) {
+  opacity: 0.48;
+  filter: brightness(0.85) saturate(0.8);
+}
+
+/* =====================================================
+   PHOTO FRAME
+===================================================== */
+
+.gallery-cover-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  border-radius: 22px;
+  background: #eae6df;
+
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  box-shadow:
+    0 18px 48px rgba(45, 43, 35, 0.14),
+    0 4px 12px rgba(45, 43, 35, 0.06);
+}
+
+/* Active image shadow */
+
+.wedding-coverflow .swiper-slide-active .gallery-cover-card {
+  box-shadow:
+    0 28px 65px rgba(46, 43, 34, 0.19),
+    0 8px 18px rgba(46, 43, 34, 0.09);
+}
+
+/* Images */
+
+.gallery-cover-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* =====================================================
+   PAGINATION
+===================================================== */
+
+.wedding-coverflow .swiper-pagination {
+  position: relative !important;
+  inset: auto !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  margin-top: 17px;
+  gap: 5px;
+
+  transition: opacity 300ms ease;
+}
+
+.wedding-coverflow .swiper-pagination-bullet {
+  display: inline-block;
+
+  width: 8px;
+  height: 8px;
+  margin: 0 !important;
+
+  border-radius: 999px;
+  background: #c9d0ba;
+  opacity: 1;
+
+  transform: scale(1);
+
+  transition:
+    width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 350ms ease,
+    transform 350ms ease;
+}
+
+.wedding-coverflow .swiper-pagination-bullet:hover {
+  transform: scale(1.2);
+}
+
+.wedding-coverflow .swiper-pagination-bullet-active {
+  width: 30px;
+  background: #667f4f;
+}
+
+/* =====================================================
+   NAVIGATION BUTTONS
+===================================================== */
+
+.gallery-navigation {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.gallery-navigation:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+/* =====================================================
+   RESPONSIVE: SMALL PHONE
+===================================================== */
+
+@media (max-width: 390px) {
+  .wedding-coverflow .swiper-slide {
+    width: min(72vw, 33svh, 300px);
+  }
+
+  .gallery-cover-card {
+    border-radius: 17px;
+  }
+
+  .gallery-navigation {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE: TABLET
+===================================================== */
+
+@media (min-width: 640px) {
+  .wedding-coverflow .swiper-slide {
+    width: min(52vw, 38svh, 360px);
+  }
+
+  .gallery-cover-card {
+    border-radius: 24px;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE: DESKTOP
+===================================================== */
+
+@media (min-width: 1024px) {
+  .wedding-coverflow .swiper-slide {
+    width: min(38vw, 39svh, 370px);
+  }
+}
+
+/* Wide desktop */
+
+@media (min-width: 1440px) {
+  .wedding-coverflow .swiper-slide {
+    width: min(30vw, 40svh, 390px);
+  }
+}
+
+/* =====================================================
+   LANDSCAPE PHONE / SHORT SCREENS
+===================================================== */
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .gallery-stage {
+    padding-top: 4px;
+  }
+
+  .wedding-coverflow {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .wedding-coverflow .swiper-slide {
+    width: min(34vw, 43svh, 245px);
+  }
+
+  .gallery-cover-card {
+    border-radius: 15px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-coverflow .swiper-slide,
+  .wedding-coverflow .swiper-pagination-bullet,
+  .gallery-navigation {
+    transition: none !important;
+  }
+}

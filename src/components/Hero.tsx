@@ -1,31 +1,29 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
-import { CalendarPlus, ChevronDown } from 'lucide-react';
-import { CEREMONY_VENUES, COUPLE_INFO, WEDDING_IMAGES } from '../data/weddingData';
-import { downloadWeddingIcs } from '../utils/calendar';
-import { SafeImage } from './SafeImage';
+import { motion, useReducedMotion } from "motion/react";
+import { CalendarPlus, ChevronDown, Heart, Sparkles } from "lucide-react";
+
+import {
+  CEREMONY_VENUES,
+  COUPLE_INFO,
+  WEDDING_IMAGES,
+} from "../data/weddingData";
+
+import { downloadWeddingIcs } from "../utils/calendar";
+import { SafeImage } from "./SafeImage";
 
 interface HeroProps {
   onExplore: () => void;
 }
 
 export function Hero({ onExplore }: HeroProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.1]);
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.25]);
+  const reduceMotion = useReducedMotion();
 
   const handleSaveCalendar = () => {
     const brideVenue = CEREMONY_VENUES[0];
+
     downloadWeddingIcs({
       title: `Lễ Thành Hôn ${COUPLE_INFO.bride.fullName} & ${COUPLE_INFO.groom.fullName}`,
-      description: `Lễ Vu Quy (19/12/2026 tại Tư gia Nhà Gái) & Lễ Tân Hôn (20/12/2026 tại Tư gia Nhà Trai).`,
+      description:
+        "Lễ Vu Quy ngày 19/12/2026 tại Tư gia Nhà Gái và Lễ Tân Hôn ngày 20/12/2026 tại Tư gia Nhà Trai.",
       location: `${brideVenue.sideTitle}: ${brideVenue.address}`,
       startIso: COUPLE_INFO.brideWeddingDateIso,
       endIso: COUPLE_INFO.groomWeddingEndIso,
@@ -35,151 +33,220 @@ export function Hero({ onExplore }: HeroProps) {
   return (
     <section
       id="hero"
-      ref={sectionRef}
-      className="relative flex min-h-screen items-end justify-center overflow-hidden bg-[#1D1713] pb-14 pt-28 sm:pb-16"
+      className="relative isolate flex min-h-screen min-h-[100svh] items-center justify-center overflow-hidden bg-[#18120F] px-4 py-28 text-center sm:px-8 sm:py-32"
     >
-      {/* Parallax Wedding Photography Backdrop */}
-      <motion.div
-        style={{ y: bgY, scale: bgScale }}
-        initial={{ opacity: 0, scale: 1.08 }}
-        animate={{ opacity: 1, scale: 1.02 }}
-        transition={{ duration: 1.35, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute inset-0"
-      >
+      {/* ======================================== */}
+      {/* BACKGROUND IMAGE */}
+      {/* ======================================== */}
+
+      <div className="absolute inset-0 -z-30">
         <SafeImage
           src={WEDDING_IMAGES.hero}
-          alt="Ảnh cưới Võ Nguyễn Kim Thư và Đăng Đờ Dư dưới vòm hoa nhà kính"
+          alt="Ảnh cưới của cô dâu và chú rể"
           loading="eager"
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-cover object-[center_35%] sm:object-center"
         />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#140F0B]/92 via-[#140F0B]/48 via-45% to-[#140F0B]/30"
-        />
-      </motion.div>
-
-      {/* Subtle warm radial glow & twinkling glints behind couple names */}
-      <div
-        aria-hidden="true"
-        className="animate-ambient-drift pointer-events-none absolute bottom-20 left-1/2 h-[300px] w-[620px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(223,197,155,0.3),transparent_70%)] blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-44 z-10 mx-auto max-w-3xl"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          style={{ '--sparkle-duration': '3.2s', '--sparkle-delay': '0.2s' } as React.CSSProperties}
-          className="animate-star-twinkle absolute -top-10 left-[14%] h-4 w-4 text-[#F3DDA8] drop-shadow-[0_0_8px_rgba(238,205,148,0.85)]"
-        >
-          <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8L12 0Z" />
-        </svg>
-        <svg
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          style={{ '--sparkle-duration': '4.1s', '--sparkle-delay': '-1.2s' } as React.CSSProperties}
-          className="animate-star-twinkle absolute -top-6 right-[16%] h-3.5 w-3.5 text-[#F6E4BE] drop-shadow-[0_0_8px_rgba(238,205,148,0.85)]"
-        >
-          <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8L12 0Z" />
-        </svg>
       </div>
 
-      {/* Editorial Foreground Content */}
+      {/* One lightweight overlay */}
+      <div className="pointer-events-none absolute inset-0 -z-20 bg-gradient-to-b from-[#17100D]/55 via-[#17100D]/35 to-[#130D09]/90" />
+
+      {/* Static golden ambient light */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 45%, rgba(204,166,109,0.13), transparent 60%)",
+        }}
+      />
+
+      {/* ======================================== */}
+      {/* DECORATIVE FRAME */}
+      {/* ======================================== */}
+
+      <div className="pointer-events-none absolute inset-3 z-10 sm:inset-5 lg:inset-7">
+        <div className="absolute inset-0 rounded-2xl border border-[#E8D0A2]/25" />
+
+        {/* Corner decorations */}
+        <div className="absolute left-0 top-0 h-9 w-9 rounded-tl-lg border-l border-t border-[#DFC18E]/80 sm:h-14 sm:w-14" />
+
+        <div className="absolute right-0 top-0 h-9 w-9 rounded-tr-lg border-r border-t border-[#DFC18E]/80 sm:h-14 sm:w-14" />
+
+        <div className="absolute bottom-0 left-0 h-9 w-9 rounded-bl-lg border-b border-l border-[#DFC18E]/80 sm:h-14 sm:w-14" />
+
+        <div className="absolute bottom-0 right-0 h-9 w-9 rounded-br-lg border-b border-r border-[#DFC18E]/80 sm:h-14 sm:w-14" />
+
+        {/* Top ornament */}
+        <div className="absolute left-1/2 top-4 flex -translate-x-1/2 items-center gap-3 sm:top-6">
+          <span className="h-px w-7 bg-[#DFC18E]/60 sm:w-12" />
+          <Sparkles size={15} strokeWidth={1.2} className="text-[#E9D0A3]" />
+          <span className="h-px w-7 bg-[#DFC18E]/60 sm:w-12" />
+        </div>
+      </div>
+
+      {/* ======================================== */}
+      {/* MAIN CONTENT */}
+      {/* ======================================== */}
+
       <motion.div
-        style={{ y: textY, opacity: textOpacity }}
-        className="relative z-10 mx-auto max-w-5xl px-6 text-center text-[#FAF7F2]"
+        initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{
+          duration: 0.8,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="relative z-20 mx-auto flex w-full max-w-5xl flex-col items-center"
       >
-        <motion.p
-          initial={{ opacity: 0, letterSpacing: '0.45em', y: 12 }}
-          animate={{ opacity: 1, letterSpacing: '0.32em', y: 0 }}
-          transition={{ duration: 1.0, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="text-xs font-medium text-[#E5CCA3] uppercase sm:text-sm"
-        >
-          Save The Date
-        </motion.p>
+        {/* Small heading */}
+        <div className="flex items-center gap-3">
+          <span className="h-px w-7 bg-[#D7B77F]/70 sm:w-12" />
 
-        <motion.h1
-          initial={{ opacity: 0, y: 24, filter: 'blur(6px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 1.05, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="font-script mt-3 text-5xl leading-tight text-[#FAF7F2] drop-shadow-[0_4px_26px_rgba(223,197,155,0.45)] sm:whitespace-nowrap sm:text-6xl lg:text-[4.5rem]"
-        >
-          {COUPLE_INFO.bride.shortName}{' '}
-          <span className="font-display text-3xl font-light text-[#DFC59B] sm:text-4xl lg:text-5xl">
+          <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#EBD3AA] sm:text-xs">
+            Save The Date
+          </span>
+
+          <span className="h-px w-7 bg-[#D7B77F]/70 sm:w-12" />
+        </div>
+
+        {/* Intro */}
+        <p className="mt-6 font-serif text-xs italic tracking-[0.12em] text-[#F0DFC5] sm:text-base">
+          Một câu chuyện tình yêu, một hành trình hạnh phúc
+        </p>
+
+        {/* Couple names */}
+        <h1 className="mt-5 flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 font-script text-[clamp(2.8rem,8vw,6rem)] leading-tight text-[#FFF8EB] drop-shadow-[0_2px_12px_rgba(0,0,0,0.25)] sm:gap-x-6">
+          <span>{COUPLE_INFO.groom.shortName}</span>
+
+          <span className="font-display text-[clamp(2rem,5vw,3.5rem)] font-light text-[#E9C995]">
             &amp;
-          </span>{' '}
-          {COUPLE_INFO.groom.shortName}
-        </motion.h1>
+          </span>
 
-        <motion.svg
-          aria-hidden="true"
-          viewBox="0 0 280 24"
-          fill="none"
-          className="mx-auto mt-2 h-6 w-56 text-[#DFC59B] sm:w-72"
-        >
-          <motion.path
-            d="M12 12C68 12 96 4 140 12C184 20 212 12 268 12"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 0.85 }}
-            transition={{ duration: 1.2, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          <span>{COUPLE_INFO.bride.shortName}</span>
+        </h1>
+
+        {/* Elegant divider */}
+        <div className="mt-5 flex w-full max-w-xs items-center gap-4 sm:max-w-sm">
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#DCC08F]" />
+
+          <Heart
+            size={17}
+            strokeWidth={1.2}
+            className="fill-[#D8B784] text-[#D8B784]"
           />
-        </motion.svg>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-sm tracking-[0.14em] text-[#F5EDE2] sm:text-base"
-        >
-          <span>Vu Quy: 19 . 12 . 2026</span>
-          <span aria-hidden="true" className="text-[#DFC59B]">
-            ·
-          </span>
-          <span>Tân Hôn: 20 . 12 . 2026</span>
-          <span aria-hidden="true" className="text-[#DFC59B]">
-            ·
-          </span>
-          <span>Tư Gia Hai Họ</span>
-        </motion.div>
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#DCC08F]" />
+        </div>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.78 }}
-          className="mt-1.5 text-xs text-[#E5DAC9]/90 sm:text-sm"
-        >
+        {/* Invitation */}
+        <p className="mt-5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#E9D1AC] sm:text-xs">
+          Trân trọng kính mời quý khách đến chung vui
+        </p>
+
+        {/* ======================================== */}
+        {/* WEDDING DATE */}
+        {/* ======================================== */}
+
+        <div className="mt-9 grid w-full max-w-xl grid-cols-[1fr_auto_1fr] items-center rounded-2xl border border-[#E9D2AA]/30 bg-[#19120D]/55 px-3 py-5 sm:px-8 sm:py-7">
+          {/* Vu Quy */}
+          <div className="flex flex-col items-center gap-2">
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#E4C28F] sm:text-xs">
+              Lễ Vu Quy
+            </span>
+
+            <span className="font-display text-[clamp(1.15rem,5vw,2.1rem)] font-medium tracking-wide text-[#FFF6E9]">
+              19.12.2026
+            </span>
+
+            <span className="text-[9px] tracking-[0.2em] text-[#D8C7AE] sm:text-[10px]">
+              NHÀ GÁI
+            </span>
+          </div>
+
+          {/* Divider */}
+          <div className="mx-2 flex flex-col items-center gap-2 sm:mx-6">
+            <span className="h-5 w-px bg-[#D8B784]/50" />
+
+            <Heart
+              size={17}
+              className="fill-[#D8B784] text-[#D8B784]"
+              strokeWidth={1.2}
+            />
+
+            <span className="h-5 w-px bg-[#D8B784]/50" />
+          </div>
+
+          {/* Tan Hon */}
+          <div className="flex flex-col items-center gap-2">
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#E4C28F] sm:text-xs">
+              Lễ Tân Hôn
+            </span>
+
+            <span className="font-display text-[clamp(1.15rem,5vw,2.1rem)] font-medium tracking-wide text-[#FFF6E9]">
+              20.12.2026
+            </span>
+
+            <span className="text-[9px] tracking-[0.2em] text-[#D8C7AE] sm:text-[10px]">
+              NHÀ TRAI
+            </span>
+          </div>
+        </div>
+
+        {/* Lunar date */}
+        <p className="mt-5 font-serif text-xs italic tracking-wide text-[#E9D6B9] sm:text-sm">
           {COUPLE_INFO.lunarDateRange}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
-          className="mt-7 flex flex-wrap items-center justify-center gap-4"
-        >
+        {/* ======================================== */}
+        {/* ACTION BUTTONS */}
+        {/* ======================================== */}
+
+        <div className="mt-9 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+          {/* Explore */}
           <button
             type="button"
             onClick={onExplore}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DFC59B] bg-[#DFC59B] px-7 py-3 text-xs font-semibold tracking-[0.16em] text-[#231B15] uppercase shadow-[0_12px_30px_rgba(0,0,0,0.3)] transition-all duration-200 hover:bg-[#EAD4B0] active:scale-[0.98]"
+            className="group inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#E8CCA1] bg-[#E8CCA1] px-7 py-3 text-[10px] font-semibold tracking-[0.12em] text-[#39281A] uppercase transition-colors duration-200 hover:bg-[#F4DFBA] active:scale-[0.98] sm:text-xs"
           >
             Xem lời mời &amp; lịch trình
-            <ChevronDown className="h-4 w-4" />
+            <ChevronDown
+              size={15}
+              className="transition-transform duration-200 group-hover:translate-y-0.5"
+            />
           </button>
 
+          {/* Calendar */}
           <button
             type="button"
             onClick={handleSaveCalendar}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#FAF7F2]/55 bg-[#1D1713]/45 px-6 py-3 text-xs font-medium tracking-[0.14em] text-[#FAF7F2] uppercase backdrop-blur-sm transition-all duration-200 hover:border-[#DFC59B] hover:bg-[#1D1713]/75 active:scale-[0.98]"
+            className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#E8D2B0]/60 bg-[#211810]/50 px-7 py-3 text-[10px] font-medium tracking-[0.12em] text-[#FFF7EA] uppercase transition-colors duration-200 hover:border-[#E8CCA1] hover:bg-[#35271B] active:scale-[0.98] sm:text-xs"
           >
-            <CalendarPlus className="h-4 w-4 text-[#DFC59B]" />
+            <CalendarPlus size={15} className="text-[#E8CCA1]" />
             Lưu vào lịch
           </button>
-        </motion.div>
+        </div>
+
+        {/* Bottom tagline */}
+        <p className="mt-8 font-serif text-[10px] italic tracking-[0.16em] text-[#E8D5B7]/80 sm:text-xs">
+          Forever begins with you
+        </p>
       </motion.div>
+
+      {/* ======================================== */}
+      {/* SCROLL INDICATOR */}
+      {/* ======================================== */}
+
+      <button
+        type="button"
+        onClick={onExplore}
+        aria-label="Khám phá thiệp cưới"
+        className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-1.5 text-[#E8D2B0]/80 transition-colors hover:text-white sm:bottom-7"
+      >
+        <span className="text-[8px] tracking-[0.25em] uppercase">
+          Scroll to explore
+        </span>
+
+        <ChevronDown size={18} strokeWidth={1.3} />
+      </button>
     </section>
   );
 }

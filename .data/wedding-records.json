@@ -14,6 +14,13 @@
   ],
   "guestbook": [
     {
+      "id": "gb-1796441751433-knfqf",
+      "author": "Phúc",
+      "relation": "Khách mời thân thiết",
+      "message": "Cảm ơn bạn",
+      "createdAt": "2026-12-05T03:35:51.433Z"
+    },
+    {
       "id": "gb-1796438099920-hupdn",
       "author": "Hoàng Thu Trang",
       "relation": "Khách mời thân thiết",

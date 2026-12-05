@@ -1,5 +1,5 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { motion } from 'motion/react';
+import { useEffect, useState, type FormEvent } from "react";
+import { motion } from "motion/react";
 import {
   collection,
   doc,
@@ -10,33 +10,33 @@ import {
   serverTimestamp,
   setDoc,
   type Timestamp,
-} from 'firebase/firestore';
-import { Heart, Loader2, Send, Sparkles } from 'lucide-react';
-import { GuestbookEntry, INITIAL_GUESTBOOK } from '../data/weddingData';
-import { db, handleFirestoreError, OperationType } from '../lib/firebase';
-import { validateGuestbook } from '../utils/validation';
-import { SectionHeading } from './SectionHeading';
+} from "firebase/firestore";
+import { Heart, Loader2, Send, Sparkles } from "lucide-react";
+import { GuestbookEntry, INITIAL_GUESTBOOK } from "../data/weddingData";
+import { db, handleFirestoreError, OperationType } from "../lib/firebase";
+import { validateGuestbook } from "../utils/validation";
+import { SectionHeading } from "./SectionHeading";
 
 interface GuestbookProps {
   onToast: (message: string) => void;
 }
 
 const WISH_TONES = [
-  { id: 'ấm áp', label: 'Ấm áp' },
-  { id: 'trang trọng', label: 'Trang trọng' },
-  { id: 'vui tươi', label: 'Vui tươi' },
-  { id: 'thơ lục bát', label: 'Thơ lục bát' },
+  { id: "ấm áp", label: "Ấm áp" },
+  { id: "trang trọng", label: "Trang trọng" },
+  { id: "vui tươi", label: "Vui tươi" },
+  { id: "thơ lục bát", label: "Thơ lục bát" },
 ] as const;
 
-type WishTone = (typeof WISH_TONES)[number]['id'];
+type WishTone = (typeof WISH_TONES)[number]["id"];
 
 export function Guestbook({ onToast }: GuestbookProps) {
   const [liveEntries, setLiveEntries] = useState<GuestbookEntry[]>([]);
-  const [author, setAuthor] = useState('');
-  const [relation, setRelation] = useState('');
-  const [message, setMessage] = useState('');
-  const [aiTone, setAiTone] = useState<WishTone>('ấm áp');
-  const [aiKeywords, setAiKeywords] = useState('');
+  const [author, setAuthor] = useState("");
+  const [relation, setRelation] = useState("");
+  const [message, setMessage] = useState("");
+  const [aiTone, setAiTone] = useState<WishTone>("ấm áp");
+  const [aiKeywords, setAiKeywords] = useState("");
   const [aiGenerating, setAiGenerating] = useState(false);
   const [aiAssisted, setAiAssisted] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
@@ -46,9 +46,9 @@ export function Guestbook({ onToast }: GuestbookProps) {
 
   useEffect(() => {
     const wishesQuery = query(
-      collection(db, 'guestbook_entries'),
-      orderBy('createdAt', 'desc'),
-      limit(50)
+      collection(db, "guestbook_entries"),
+      orderBy("createdAt", "desc"),
+      limit(50),
     );
 
     const unsubscribe = onSnapshot(
@@ -59,15 +59,15 @@ export function Guestbook({ onToast }: GuestbookProps) {
           const ts = data.createdAt as Timestamp | null | undefined;
           return {
             id: docSnap.id,
-            author: typeof data.author === 'string' ? data.author : 'Khách mời',
+            author: typeof data.author === "string" ? data.author : "Khách mời",
             relation:
-              typeof data.relation === 'string'
+              typeof data.relation === "string"
                 ? data.relation
-                : 'Khách mời thân thiết',
-            message: typeof data.message === 'string' ? data.message : '',
+                : "Khách mời thân thiết",
+            message: typeof data.message === "string" ? data.message : "",
             aiAssisted: Boolean(data.aiAssisted),
             createdAt:
-              ts && typeof ts.toDate === 'function'
+              ts && typeof ts.toDate === "function"
                 ? ts.toDate().toISOString()
                 : new Date().toISOString(),
           };
@@ -75,8 +75,8 @@ export function Guestbook({ onToast }: GuestbookProps) {
         setLiveEntries(docs);
       },
       (err) => {
-        console.error('Firestore guestbook listener error:', err);
-      }
+        console.error("Firestore guestbook listener error:", err);
+      },
     );
 
     return () => {
@@ -91,9 +91,9 @@ export function Guestbook({ onToast }: GuestbookProps) {
     setAiGenerating(true);
 
     try {
-      const response = await fetch('/api/gemini/wish', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("/api/chatgpt/wish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           tone: aiTone,
           author: author.trim(),
@@ -103,11 +103,11 @@ export function Guestbook({ onToast }: GuestbookProps) {
       });
 
       const data = await response.json().catch(() => ({}));
-      if (!response.ok || typeof data.wish !== 'string' || !data.wish.trim()) {
+      if (!response.ok || typeof data.wish !== "string" || !data.wish.trim()) {
         throw new Error(
-          typeof data.error === 'string' && data.error
+          typeof data.error === "string" && data.error
             ? data.error
-            : 'Không thể soạn lời chúc AI lúc này.'
+            : "Không thể soạn lời chúc AI lúc này.",
         );
       }
 
@@ -118,12 +118,14 @@ export function Guestbook({ onToast }: GuestbookProps) {
         delete next.message;
         return next;
       });
-      onToast('AI đã gợi ý lời chúc — bạn có thể chỉnh sửa thêm trước khi gửi!');
+      onToast(
+        "AI đã gợi ý lời chúc — bạn có thể chỉnh sửa thêm trước khi gửi!",
+      );
     } catch (err) {
       setAiError(
         err instanceof Error
           ? err.message
-          : 'Không thể kết nối trợ lý soạn lời chúc.'
+          : "Không thể kết nối trợ lý soạn lời chúc.",
       );
     } finally {
       setAiGenerating(false);
@@ -145,11 +147,14 @@ export function Guestbook({ onToast }: GuestbookProps) {
 
     const entryId = `gb_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const cleanAuthor = author.trim().slice(0, 80);
-    const cleanRelation = (relation.trim() || 'Khách mời thân thiết').slice(0, 80);
+    const cleanRelation = (relation.trim() || "Khách mời thân thiết").slice(
+      0,
+      80,
+    );
     const cleanMessage = message.trim().slice(0, 500);
 
     try {
-      await setDoc(doc(db, 'guestbook_entries', entryId), {
+      await setDoc(doc(db, "guestbook_entries", entryId), {
         author: cleanAuthor,
         relation: cleanRelation,
         message: cleanMessage,
@@ -157,19 +162,25 @@ export function Guestbook({ onToast }: GuestbookProps) {
         createdAt: serverTimestamp(),
       });
 
-      setAuthor('');
-      setRelation('');
-      setMessage('');
-      setAiKeywords('');
+      setAuthor("");
+      setRelation("");
+      setMessage("");
+      setAiKeywords("");
       setAiAssisted(false);
       setAiError(null);
-      onToast('Lời chúc của bạn đã được lưu vào Sổ Lưu Bút!');
+      onToast("Lời chúc của bạn đã được lưu vào Sổ Lưu Bút!");
     } catch (err) {
       try {
-        handleFirestoreError(err, OperationType.CREATE, `guestbook_entries/${entryId}`);
+        handleFirestoreError(
+          err,
+          OperationType.CREATE,
+          `guestbook_entries/${entryId}`,
+        );
       } catch {
-        setSubmitError('Không thể lưu lời chúc lên hệ thống, vui lòng thử lại.');
-        onToast('Không thể lưu lời chúc, vui lòng thử lại.');
+        setSubmitError(
+          "Không thể lưu lời chúc lên hệ thống, vui lòng thử lại.",
+        );
+        onToast("Không thể lưu lời chúc, vui lòng thử lại.");
       }
     } finally {
       setSubmitting(false);
@@ -182,7 +193,7 @@ export function Guestbook({ onToast }: GuestbookProps) {
         <SectionHeading
           kicker="Sổ Lưu Bút"
           title="Gửi Lời Chúc Hạnh Phúc"
-          subtitle="Mỗi lời chúc của Quý khách được lưu giữ trọn vẹn như món quà tinh thần đồng hành cùng Kim Thư & Đăng Đờ Dư."
+          subtitle="Mỗi lời chúc của Quý khách được lưu giữ trọn vẹn như món quà tinh thần đồng hành cùng Đờ Dư & Kim Thư."
         />
 
         <div className="mt-14 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -215,7 +226,7 @@ export function Guestbook({ onToast }: GuestbookProps) {
                 onChange={(e) => {
                   setAuthor(e.target.value);
                   if (errors.author) {
-                    setErrors((prev) => ({ ...prev, author: '' }));
+                    setErrors((prev) => ({ ...prev, author: "" }));
                   }
                 }}
                 placeholder="Ví dụ: Trần Quốc Bảo"
@@ -226,7 +237,7 @@ export function Guestbook({ onToast }: GuestbookProps) {
               )}
             </div>
 
-            <div>
+            {/* <div>
               <label
                 htmlFor="gb-relation"
                 className="block text-xs font-medium tracking-wider text-[#2A221B] uppercase"
@@ -242,10 +253,10 @@ export function Guestbook({ onToast }: GuestbookProps) {
                 placeholder="Ví dụ: Bạn đại học, Đồng nghiệp..."
                 className="mt-1.5 w-full rounded-lg border border-[#D8CBB8] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#2A221B] outline-none focus:border-[#8A6533] focus:bg-white"
               />
-            </div>
+            </div> */}
 
             {/* AI Wish Composer Block */}
-            <div className="rounded-xl border border-[#E5DAC9] bg-[#F6F0E6] p-4">
+            {/* <div className="rounded-xl border border-[#E5DAC9] bg-[#F6F0E6] p-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#8A6533] uppercase">
                   <Sparkles className="h-3.5 w-3.5" />
@@ -253,7 +264,11 @@ export function Guestbook({ onToast }: GuestbookProps) {
                 </span>
               </div>
 
-              <div className="mt-2.5 flex flex-wrap gap-1.5" role="group" aria-label="Chọn phong cách lời chúc">
+              <div
+                className="mt-2.5 flex flex-wrap gap-1.5"
+                role="group"
+                aria-label="Chọn phong cách lời chúc"
+              >
                 {WISH_TONES.map((tone) => (
                   <button
                     key={tone.id}
@@ -261,8 +276,8 @@ export function Guestbook({ onToast }: GuestbookProps) {
                     onClick={() => setAiTone(tone.id)}
                     className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                       aiTone === tone.id
-                        ? 'border-[#2A221B] bg-[#2A221B] text-[#FAF7F2]'
-                        : 'border-[#D8CBB8] bg-white text-[#574C42] hover:border-[#8A6533]'
+                        ? "border-[#2A221B] bg-[#2A221B] text-[#FAF7F2]"
+                        : "border-[#D8CBB8] bg-white text-[#574C42] hover:border-[#8A6533]"
                     }`}
                   >
                     {tone.label}
@@ -305,11 +320,14 @@ export function Guestbook({ onToast }: GuestbookProps) {
               </button>
 
               {aiError && (
-                <p role="alert" className="mt-2 text-xs leading-relaxed text-[#9E2A2B]">
+                <p
+                  role="alert"
+                  className="mt-2 text-xs leading-relaxed text-[#9E2A2B]"
+                >
                   {aiError}
                 </p>
               )}
-            </div>
+            </div> */}
 
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -331,10 +349,10 @@ export function Guestbook({ onToast }: GuestbookProps) {
                 onChange={(e) => {
                   setMessage(e.target.value);
                   if (errors.message) {
-                    setErrors((prev) => ({ ...prev, message: '' }));
+                    setErrors((prev) => ({ ...prev, message: "" }));
                   }
                 }}
-                placeholder="Chúc Kim Thư & Đăng Đờ Dư trăm năm hạnh phúc..."
+                placeholder="Chúc Kim Thư & Đặng Đờ Dư trăm năm hạnh phúc..."
                 className="mt-1.5 w-full rounded-lg border border-[#D8CBB8] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#2A221B] outline-none focus:border-[#8A6533] focus:bg-white"
               />
               {errors.message && (
@@ -375,7 +393,10 @@ export function Guestbook({ onToast }: GuestbookProps) {
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: Math.min(idx * 0.05, 0.25) }}
+                transition={{
+                  duration: 0.5,
+                  delay: Math.min(idx * 0.05, 0.25),
+                }}
                 className="wedding-card p-6"
               >
                 <div className="flex items-start justify-between gap-4">
@@ -394,7 +415,10 @@ export function Guestbook({ onToast }: GuestbookProps) {
                       )}
                     </div>
                   </div>
-                  <Heart className="h-4 w-4 shrink-0 text-[#B08850]" strokeWidth={1.5} />
+                  <Heart
+                    className="h-4 w-4 shrink-0 text-[#B08850]"
+                    strokeWidth={1.5}
+                  />
                 </div>
                 <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-[#574C42]">
                   “{entry.message}”

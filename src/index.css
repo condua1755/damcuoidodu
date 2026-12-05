@@ -6,21 +6,25 @@
 
 @layer base {
   :root {
-    --ivory-canvas: #FAF7F2;
-    --ivory-soft: #F3EDE3;
-    --pearl-surface: #FFFFFF;
-    --espresso-ink: #2A221B;
-    --espresso-muted: #6C5F53;
-    --champagne-gold: #B08850;
-    --champagne-deep: #8A6533;
-    --champagne-light: #DFC9A6;
-    --hairline-border: #E5DAC9;
-    --wax-crimson: #882B2B;
+    --ivory-canvas: #faf7f2;
+    --ivory-soft: #f3ede3;
+    --pearl-surface: #ffffff;
+    --espresso-ink: #2a221b;
+    --espresso-muted: #6c5f53;
+    --champagne-gold: #b08850;
+    --champagne-deep: #8a6533;
+    --champagne-light: #dfc9a6;
+    --hairline-border: #e5dac9;
+    --wax-crimson: #882b2b;
   }
 
   html {
     scroll-behavior: auto;
-    font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    font-family:
+      "Be Vietnam Pro",
+      system-ui,
+      -apple-system,
+      sans-serif;
     color: var(--espresso-ink);
     background-color: var(--ivory-canvas);
   }
@@ -39,12 +43,16 @@
 }
 
 .font-body {
-  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  font-family:
+    "Be Vietnam Pro",
+    system-ui,
+    -apple-system,
+    sans-serif;
 }
 
 /* Champagne editorial text gradient for select hero/feature titles */
 .text-champagne-gradient {
-  background: linear-gradient(125deg, #DFC59B 0%, #B08850 45%, #8E6936 100%);
+  background: linear-gradient(125deg, #dfc59b 0%, #b08850 45%, #8e6936 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -52,8 +60,8 @@
 
 /* Shared editorial hairline surface & button styles */
 .wedding-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E5DAC9;
+  background-color: #ffffff;
+  border: 1px solid #e5dac9;
   border-radius: 0.75rem;
 }
 
@@ -63,19 +71,22 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1.75rem;
-  background-color: #2A221B;
-  color: #FAF7F2;
-  border: 1px solid #2A221B;
+  background-color: #2a221b;
+  color: #faf7f2;
+  border: 1px solid #2a221b;
   border-radius: 9999px;
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.04em;
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, box-shadow 180ms ease;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    box-shadow 180ms ease;
   white-space: nowrap;
 }
 
 .wedding-btn-primary:hover {
-  background-color: #3D3228;
+  background-color: #3d3228;
   box-shadow: 0 10px 25px -10px rgba(42, 34, 27, 0.35);
 }
 
@@ -90,19 +101,22 @@
   gap: 0.5rem;
   padding: 0.75rem 1.75rem;
   background-color: transparent;
-  color: #2A221B;
-  border: 1px solid #C8B496;
+  color: #2a221b;
+  border: 1px solid #c8b496;
   border-radius: 9999px;
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.04em;
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, border-color 180ms ease;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    border-color 180ms ease;
   white-space: nowrap;
 }
 
 .wedding-btn-outline:hover {
   background-color: rgba(176, 136, 80, 0.08);
-  border-color: #8A6533;
+  border-color: #8a6533;
 }
 
 .wedding-btn-outline:active {
@@ -125,28 +139,32 @@
 /* Floating Petals Animation (compositor-only transform & opacity) */
 @keyframes petalFall {
   0% {
-    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(var(--petal-scale, 1));
+    transform: translate3d(0, -10vh, 0) rotate(0deg)
+      scale(var(--petal-scale, 1));
     opacity: 0;
   }
   12% {
     opacity: var(--petal-opacity, 0.75);
   }
   50% {
-    transform: translate3d(var(--petal-sway, 42px), 50vh, 0) rotate(180deg) scale(var(--petal-scale, 1));
+    transform: translate3d(var(--petal-sway, 42px), 50vh, 0) rotate(180deg)
+      scale(var(--petal-scale, 1));
     opacity: var(--petal-opacity, 0.75);
   }
   88% {
     opacity: var(--petal-opacity, 0.7);
   }
   100% {
-    transform: translate3d(var(--petal-drift-end, -28px), 108vh, 0) rotate(360deg) scale(var(--petal-scale, 1));
+    transform: translate3d(var(--petal-drift-end, -28px), 108vh, 0)
+      rotate(360deg) scale(var(--petal-scale, 1));
     opacity: 0;
   }
 }
 
 /* Soft Champagne Sparkles */
 @keyframes sparklePulse {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(0.6) rotate(0deg);
     opacity: 0.14;
   }
@@ -158,7 +176,8 @@
 
 /* Twinkling 4-point Champagne Star Glint */
 @keyframes starTwinkle {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(0.5) rotate(0deg);
     opacity: 0.18;
   }
@@ -174,7 +193,8 @@
 
 /* Soft floating golden bokeh orb */
 @keyframes bokehFloat {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate3d(0, 0, 0) scale(0.96);
     opacity: 0.28;
   }
@@ -186,7 +206,8 @@
 
 /* Slow ambient light ribbon drift */
 @keyframes ambientDrift {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate3d(0, 0, 0) scale(1);
     opacity: 0.35;
   }
@@ -208,7 +229,8 @@
 
 /* Subtle periodic champagne sheen across highlighted cards */
 @keyframes cardSheen {
-  0%, 58% {
+  0%,
+  58% {
     transform: translate3d(-160%, 0, 0) skewX(-20deg);
     opacity: 0;
   }
@@ -222,22 +244,26 @@
 }
 
 .animate-petal {
-  animation: petalFall var(--petal-duration, 14s) linear var(--petal-delay, 0s) infinite;
+  animation: petalFall var(--petal-duration, 14s) linear var(--petal-delay, 0s)
+    infinite;
   will-change: transform, opacity;
 }
 
 .animate-sparkle {
-  animation: sparklePulse var(--sparkle-duration, 4s) ease-in-out var(--sparkle-delay, 0s) infinite;
+  animation: sparklePulse var(--sparkle-duration, 4s) ease-in-out
+    var(--sparkle-delay, 0s) infinite;
   will-change: transform, opacity;
 }
 
 .animate-star-twinkle {
-  animation: starTwinkle var(--sparkle-duration, 3.6s) ease-in-out var(--sparkle-delay, 0s) infinite;
+  animation: starTwinkle var(--sparkle-duration, 3.6s) ease-in-out
+    var(--sparkle-delay, 0s) infinite;
   will-change: transform, opacity;
 }
 
 .animate-bokeh-float {
-  animation: bokehFloat var(--bokeh-duration, 12s) ease-in-out var(--bokeh-delay, 0s) infinite;
+  animation: bokehFloat var(--bokeh-duration, 12s) ease-in-out
+    var(--bokeh-delay, 0s) infinite;
   will-change: transform, opacity;
 }
 
@@ -269,9 +295,11 @@
 
 /* Swiper custom pagination styling */
 .wedding-swiper .swiper-pagination-bullet {
-  background: #B08850;
+  background: #b08850;
   opacity: 0.35;
-  transition: opacity 200ms ease, transform 200ms ease;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
 }
 
 .wedding-swiper .swiper-pagination-bullet-active {
@@ -288,5 +316,482 @@
   .animate-envelope-shimmer,
   .animate-card-sheen {
     animation: none !important;
+  }
+}
+
+/* ==========================================
+   LUXURY DIAMOND & CRYSTAL GALLERY
+========================================== */
+
+.wedding-gallery-featured {
+  position: relative;
+  isolation: isolate;
+  background: #241b16;
+}
+
+.wedding-gallery-featured .swiper-slide {
+  overflow: hidden;
+}
+
+/* ==========================================
+   CRYSTAL FACET TRANSITION
+========================================== */
+
+.crystal-transition {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.crystal-transition svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.crystal-facet {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+
+  animation: crystal-facet-reveal 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.facet-1 {
+  animation-delay: 0ms;
+}
+
+.facet-2 {
+  animation-delay: 45ms;
+}
+
+.facet-3 {
+  animation-delay: 90ms;
+}
+
+.facet-4 {
+  animation-delay: 65ms;
+}
+
+.facet-5 {
+  animation-delay: 120ms;
+}
+
+.facet-6 {
+  animation-delay: 80ms;
+}
+
+.facet-7 {
+  animation-delay: 35ms;
+}
+
+.facet-8 {
+  animation-delay: 110ms;
+}
+
+@keyframes crystal-facet-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(12px);
+  }
+
+  28% {
+    opacity: 0.75;
+    transform: scale(1) translateY(0);
+  }
+
+  60% {
+    opacity: 0.28;
+    transform: scale(1.02);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.06) translateY(-4px);
+  }
+}
+
+/* ==========================================
+   DIAMOND CUTTING EDGES
+========================================== */
+
+.crystal-edges {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  opacity: 0;
+
+  animation: crystal-edge-flash 750ms ease-out both;
+
+  animation-delay: 80ms;
+}
+
+@keyframes crystal-edge-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 0.85;
+  }
+
+  65% {
+    opacity: 0.25;
+  }
+}
+
+/* ==========================================
+   CRYSTAL PRISM REFLECTION
+========================================== */
+
+.crystal-prism-flash {
+  opacity: 0;
+  transform: translateX(-350px);
+
+  animation: prism-light-sweep 800ms ease-in-out both;
+
+  animation-delay: 100ms;
+}
+
+@keyframes prism-light-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-350px);
+  }
+
+  35% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(1250px);
+  }
+}
+
+/* ==========================================
+   BENTO GALLERY HOVER EFFECT
+========================================== */
+
+.gallery-photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Image zoom */
+.gallery-photo img {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-photo:hover img {
+  transform: scale(1.06);
+}
+
+/* Crystal light sweep */
+.gallery-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  z-index: 4;
+  pointer-events: none;
+
+  opacity: 0;
+
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.04) 38%,
+    rgba(255, 255, 255, 0.3) 48%,
+    rgba(220, 242, 255, 0.15) 52%,
+    transparent 65%
+  );
+
+  transform: translateX(-100%);
+}
+
+.gallery-photo:hover::after {
+  opacity: 1;
+
+  transform: translateX(100%);
+
+  transition:
+    transform 800ms ease,
+    opacity 200ms ease;
+}
+
+/* ==========================================
+   SWIPER GOLD PAGINATION
+========================================== */
+
+.wedding-gallery-featured .swiper-pagination {
+  bottom: 20px !important;
+  left: 50% !important;
+
+  width: auto !important;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.wedding-gallery-featured .swiper-pagination-bullet {
+  width: 6px;
+  height: 6px;
+
+  margin: 0 !important;
+
+  border-radius: 20px;
+
+  background: rgba(255, 248, 235, 0.65);
+
+  opacity: 0.7;
+
+  transition:
+    width 250ms ease,
+    background-color 250ms ease,
+    opacity 250ms ease;
+}
+
+.wedding-gallery-featured .swiper-pagination-bullet-active {
+  width: 23px;
+
+  background: #e8c995;
+
+  opacity: 1;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 640px) {
+  .wedding-gallery-featured .swiper-pagination {
+    bottom: 13px !important;
+  }
+
+  .wedding-gallery-featured .swiper-pagination-bullet {
+    width: 5px;
+    height: 5px;
+  }
+
+  .wedding-gallery-featured .swiper-pagination-bullet-active {
+    width: 17px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal-facet,
+  .crystal-edges,
+  .crystal-prism-flash {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .gallery-photo img,
+  .gallery-photo::after {
+    transition: none !important;
+  }
+
+  .gallery-photo:hover img {
+    transform: none;
+  }
+
+  .wedding-gallery-featured .swiper-pagination-bullet {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   LUXURY WEDDING LOCATION
+========================================== */
+
+.location-luxury-card {
+  isolation: isolate;
+}
+
+/* Soft champagne highlight */
+.location-luxury-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  z-index: 1;
+  width: 65%;
+  height: 100%;
+  pointer-events: none;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+
+  transform: skewX(-18deg);
+  transition: left 900ms ease;
+}
+
+.location-luxury-card:hover::before {
+  left: 145%;
+}
+
+/* ==========================================
+   MAP FRAME
+========================================== */
+
+.location-map-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  border: 1px solid #ddc9aa;
+  border-radius: 17px;
+
+  background: #fffcf7;
+
+  box-shadow:
+    0 5px 17px rgba(69, 48, 29, 0.06),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.55);
+}
+
+.location-map-viewport iframe {
+  display: block;
+}
+
+/* ==========================================
+   MAP LOADING PROGRESS
+========================================== */
+
+.map-loading-progress {
+  width: 35%;
+
+  animation: map-loading 1.4s ease-in-out infinite;
+}
+
+@keyframes map-loading {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+/* ==========================================
+   DIRECTIONS BUTTON
+========================================== */
+
+.location-direction-button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.location-direction-button:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .location-luxury-card::before,
+  .map-loading-progress {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .location-luxury-card:hover::before {
+    display: none;
+  }
+
+  .location-direction-button {
+    transition: none !important;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 640px) {
+  .location-map-frame {
+    border-radius: 13px;
+  }
+
+  .location-map-viewport {
+    height: 260px;
+  }
+}
+
+/* ==========================================
+   WEDDING GIFT - QR FIRST DESIGN
+========================================== */
+
+.qr-image-frame {
+  background: #fff;
+  isolation: isolate;
+}
+
+.gift-image-shell {
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift-image-shine {
+  pointer-events: none;
+  transform: translateX(-180%) skewX(-20deg);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+
+  opacity: 0;
+}
+
+.gift-image-shell:hover .gift-image-shine {
+  opacity: 1;
+  transform: translateX(500%) skewX(-20deg);
+
+  transition:
+    transform 950ms ease,
+    opacity 250ms ease;
+}
+
+/* Keep QR highly legible */
+.qr-image-frame img {
+  display: block;
+  background: #fff;
+  image-rendering: auto;
+}
+
+/* Disable unnecessary motion */
+@media (prefers-reduced-motion: reduce) {
+  .gift-image-shell,
+  .gift-image-shell img,
+  .gift-image-shine {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .gift-image-shell:hover .gift-image-shine {
+    transform: none;
   }
 }

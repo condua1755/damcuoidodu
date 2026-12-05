@@ -1,32 +1,32 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { Check } from 'lucide-react';
-import { useSmoothScroll } from './hooks/useSmoothScroll';
-import { OpeningInvitation } from './components/OpeningInvitation';
-import { AmbientEffects } from './components/AmbientEffects';
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { Introduction } from './components/Introduction';
-import { BrideGroom } from './components/BrideGroom';
-import { FamilyInfo } from './components/FamilyInfo';
-import { Countdown } from './components/Countdown';
-import { WeddingSchedule } from './components/WeddingSchedule';
-import { WeddingLocation } from './components/WeddingLocation';
-import { LoveStory } from './components/LoveStory';
-import { Gallery } from './components/Gallery';
-import { DressCode } from './components/DressCode';
-import { RSVP } from './components/RSVP';
-import { Guestbook } from './components/Guestbook';
-import { WeddingGift } from './components/WeddingGift';
-import { ThankYou } from './components/ThankYou';
-import { Footer } from './components/Footer';
-import { MusicPlayer } from './components/MusicPlayer';
-import { BackToTop } from './components/BackToTop';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Check } from "lucide-react";
+import { useSmoothScroll } from "./hooks/useSmoothScroll";
+import { OpeningInvitation } from "./components/OpeningInvitation";
+import { AmbientEffects } from "./components/AmbientEffects";
+import { Navbar } from "./components/Navbar";
+import { Hero } from "./components/Hero";
+import { Introduction } from "./components/Introduction";
+import { BrideGroom } from "./components/BrideGroom";
+import { FamilyInfo } from "./components/FamilyInfo";
+import { Countdown } from "./components/Countdown";
+import { WeddingSchedule } from "./components/WeddingSchedule";
+import { WeddingLocation } from "./components/WeddingLocation";
+import { LoveStory } from "./components/LoveStory";
+import { Gallery } from "./components/Gallery";
+import { DressCode } from "./components/DressCode";
+import { RSVP } from "./components/RSVP";
+import { Guestbook } from "./components/Guestbook";
+import { WeddingGift } from "./components/WeddingGift";
+import { ThankYou } from "./components/ThankYou";
+import { Footer } from "./components/Footer";
+import { MusicPlayer } from "./components/MusicPlayer";
+import { BackToTop } from "./components/BackToTop";
 
 export default function App() {
   const [opened, setOpened] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return new URLSearchParams(window.location.search).get('autostart') === '1';
+    if (typeof window === "undefined") return false;
+    return new URLSearchParams(window.location.search).get("autostart") === "1";
   });
   const [toast, setToast] = useState<string | null>(null);
   const mainWrapperRef = useRef<HTMLDivElement>(null);
@@ -38,15 +38,15 @@ export default function App() {
       mainWrapperRef.current.inert = !opened;
     }
 
-    if (typeof document === 'undefined') return;
+    if (typeof document === "undefined") return;
     if (!opened) {
       const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
       return () => {
         document.body.style.overflow = prevOverflow;
       };
     }
-    document.body.style.overflow = '';
+    document.body.style.overflow = "";
     return undefined;
   }, [opened]);
 
@@ -64,7 +64,9 @@ export default function App() {
     <div className="relative min-h-screen overflow-x-hidden bg-[#FAF7F2] text-[#2A221B]">
       {/* Opening Wedding Envelope Ceremony */}
       <AnimatePresence>
-        {!opened && <OpeningInvitation onOpenComplete={() => setOpened(true)} />}
+        {!opened && (
+          <OpeningInvitation onOpenComplete={() => setOpened(true)} />
+        )}
       </AnimatePresence>
 
       {/* Ambient Petals & Champagne Sparkles */}
@@ -75,17 +77,17 @@ export default function App() {
         <Navbar onNavigate={scrollToSection} />
 
         <main>
-          <Hero onExplore={() => scrollToSection('introduction')} />
+          <Hero onExplore={() => scrollToSection("introduction")} />
           <Introduction />
           <BrideGroom />
           <FamilyInfo />
           <Countdown />
-          <WeddingSchedule />
+          {/* <WeddingSchedule /> */}
           <WeddingLocation />
-          <LoveStory />
+          {/* <LoveStory /> */}
           <Gallery />
-          <DressCode />
-          <RSVP onToast={showToast} />
+          {/* <DressCode /> */}
+          {/* <RSVP onToast={showToast} /> */}
           <Guestbook onToast={showToast} />
           <WeddingGift onToast={showToast} />
           <ThankYou />
@@ -98,7 +100,7 @@ export default function App() {
       {opened && (
         <>
           <MusicPlayer />
-          <BackToTop onClick={() => scrollToSection('hero')} />
+          <BackToTop onClick={() => scrollToSection("hero")} />
         </>
       )}
 

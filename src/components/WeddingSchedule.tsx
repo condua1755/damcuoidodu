@@ -32,7 +32,7 @@ export function WeddingSchedule() {
         <SectionHeading
           kicker="Chương Trình Hôn Lễ"
           title="Lịch Trình Ngày Cưới"
-          subtitle="Mỗi khung giờ là một kỷ niệm trọn vẹn mà Kim Thư & Đăng Đờ Dư hân hạnh chia sẻ cùng Quý khách."
+          subtitle="Mỗi khung giờ là một kỷ niệm trọn vẹn mà Kim Thư & Đặng Đờ Dư hân hạnh chia sẻ cùng Quý khách."
         />
 
         <div ref={containerRef} className="relative mt-16">

@@ -1,21 +1,21 @@
-import { motion } from 'motion/react';
-import { COUPLE_INFO } from '../data/weddingData';
-import { SectionHeading } from './SectionHeading';
-import { SafeImage } from './SafeImage';
+import { motion } from "motion/react";
+import { COUPLE_INFO } from "../data/weddingData";
+import { SectionHeading } from "./SectionHeading";
+import { SafeImage } from "./SafeImage";
 
 export function BrideGroom() {
   const profiles = [
     {
-      key: 'bride',
-      person: COUPLE_INFO.bride,
-      initialX: -28,
-      delay: 0.1,
-    },
-    {
-      key: 'groom',
+      key: "groom",
       person: COUPLE_INFO.groom,
       initialX: 28,
       delay: 0.25,
+    },
+    {
+      key: "bride",
+      person: COUPLE_INFO.bride,
+      initialX: -28,
+      delay: 0.1,
     },
   ];
 

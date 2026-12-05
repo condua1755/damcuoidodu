@@ -1,13 +1,13 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
-import { COUPLE_INFO, WEDDING_IMAGES } from '../data/weddingData';
-import { SafeImage } from './SafeImage';
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { COUPLE_INFO, WEDDING_IMAGES } from "../data/weddingData";
+import { SafeImage } from "./SafeImage";
 
 export function ThankYou() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start end', 'end end'],
+    offset: ["start end", "end end"],
   });
 
   const bgScale = useTransform(scrollYProgress, [0, 1], [1.08, 1]);
@@ -21,7 +21,7 @@ export function ThankYou() {
       <motion.div style={{ scale: bgScale }} className="absolute inset-0">
         <SafeImage
           src={WEDDING_IMAGES.thankYou}
-          alt="Võ Nguyễn Kim Thư và Đăng Đờ Dư trong điệu nhảy đầu tiên dưới ánh đèn"
+          alt="Võ Nguyễn Kim Thư và Đặng Đờ Dư trong điệu nhảy đầu tiên dưới ánh đèn"
           className="h-full w-full object-cover object-center"
         />
         <div
@@ -46,7 +46,12 @@ export function ThankYou() {
           <svg
             viewBox="0 0 24 24"
             fill="currentColor"
-            style={{ '--sparkle-duration': '3.4s', '--sparkle-delay': '0s' } as React.CSSProperties}
+            style={
+              {
+                "--sparkle-duration": "3.4s",
+                "--sparkle-delay": "0s",
+              } as React.CSSProperties
+            }
             className="animate-star-twinkle absolute -top-4 left-4 h-4 w-4 text-[#F3DDA8] drop-shadow-[0_0_8px_rgba(243,221,168,0.85)]"
           >
             <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8L12 0Z" />
@@ -54,7 +59,12 @@ export function ThankYou() {
           <svg
             viewBox="0 0 24 24"
             fill="currentColor"
-            style={{ '--sparkle-duration': '3.9s', '--sparkle-delay': '-1.1s' } as React.CSSProperties}
+            style={
+              {
+                "--sparkle-duration": "3.9s",
+                "--sparkle-delay": "-1.1s",
+              } as React.CSSProperties
+            }
             className="animate-star-twinkle absolute top-2 right-4 h-3.5 w-3.5 text-[#F3DDA8] drop-shadow-[0_0_8px_rgba(243,221,168,0.85)]"
           >
             <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8L12 0Z" />
@@ -76,7 +86,7 @@ export function ThankYou() {
           transition={{ duration: 0.9, delay: 0.25 }}
           className="font-script mt-7 text-5xl text-[#F2D8AE] drop-shadow-[0_4px_24px_rgba(242,216,174,0.45)] sm:text-6xl"
         >
-          {COUPLE_INFO.bride.shortName} &amp; {COUPLE_INFO.groom.shortName}
+          {COUPLE_INFO.groom.shortName} &amp; {COUPLE_INFO.bride.shortName}
         </motion.p>
 
         <p className="mt-4 text-xs tracking-[0.22em] text-[#E5DAC9]/80 uppercase">
