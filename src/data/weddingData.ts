@@ -32,10 +32,11 @@ export interface BankGiftInfo {
   sideLabel: string;
   holderName: string;
   bankName: string;
+  bankCode: string;
   accountNumber: string;
   branch: string;
   note: string;
-  qrCodeUrl?: string;
+  qrCodeUrl: string;
 }
 
 export interface GuestbookEntry {
@@ -363,7 +364,8 @@ export const BANK_GIFTS: BankGiftInfo[] = [
     sideLabel: 'Mừng Cưới Nhà Gái',
     holderName: 'VO NGUYEN KIM THU',
     bankName: 'Vietcombank',
-    accountNumber: '06011000538887',
+    bankCode: 'VCB',
+    accountNumber: '0601000538887',
     branch: 'TP. Hồ Chí Minh',
     note: 'Nội dung: Tên bạn + Chúc mừng Kim Thư & Đặng Đờ Dư',
     qrCodeUrl: '/src/assets/images/qrcodau.png',
@@ -373,6 +375,7 @@ export const BANK_GIFTS: BankGiftInfo[] = [
     sideLabel: 'Mừng Cưới Nhà Trai',
     holderName: 'DANG DO DU',
     bankName: 'MB Bank',
+    bankCode: 'MB',
     accountNumber: '7110127955283',
     branch: 'An Giang',
     note: 'Nội dung: Tên bạn + Chúc mừng Đặng Đờ Dư & Kim Thư',
