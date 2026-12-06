@@ -10,17 +10,13 @@ import { Introduction } from "./components/Introduction";
 import { BrideGroom } from "./components/BrideGroom";
 import { FamilyInfo } from "./components/FamilyInfo";
 import { Countdown } from "./components/Countdown";
-import { WeddingSchedule } from "./components/WeddingSchedule";
 import { WeddingLocation } from "./components/WeddingLocation";
-import { LoveStory } from "./components/LoveStory";
 import { Gallery } from "./components/Gallery";
-import { DressCode } from "./components/DressCode";
-import { RSVP } from "./components/RSVP";
 import { Guestbook } from "./components/Guestbook";
 import { WeddingGift } from "./components/WeddingGift";
 import { ThankYou } from "./components/ThankYou";
 import { Footer } from "./components/Footer";
-import { MusicPlayer } from "./components/MusicPlayer";
+import { MusicPlayer, type MusicPlayerHandle } from "./components/MusicPlayer";
 import { BackToTop } from "./components/BackToTop";
 
 export default function App() {
@@ -29,7 +25,9 @@ export default function App() {
     return new URLSearchParams(window.location.search).get("autostart") === "1";
   });
   const [toast, setToast] = useState<string | null>(null);
+
   const mainWrapperRef = useRef<HTMLDivElement>(null);
+  const musicPlayerRef = useRef<MusicPlayerHandle | null>(null);
 
   const { scrollToSection } = useSmoothScroll(opened);
 
@@ -39,19 +37,23 @@ export default function App() {
     }
 
     if (typeof document === "undefined") return;
+
     if (!opened) {
-      const prevOverflow = document.body.style.overflow;
+      const previousOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
+
       return () => {
-        document.body.style.overflow = prevOverflow;
+        document.body.style.overflow = previousOverflow;
       };
     }
+
     document.body.style.overflow = "";
     return undefined;
   }, [opened]);
 
   useEffect(() => {
     if (!toast) return;
+
     const timer = window.setTimeout(() => setToast(null), 3200);
     return () => window.clearTimeout(timer);
   }, [toast]);
@@ -65,7 +67,10 @@ export default function App() {
       {/* Opening Wedding Envelope Ceremony */}
       <AnimatePresence>
         {!opened && (
-          <OpeningInvitation onOpenComplete={() => setOpened(true)} />
+          <OpeningInvitation
+            onOpenComplete={() => setOpened(true)}
+            onStartMusic={() => musicPlayerRef.current?.play()}
+          />
         )}
       </AnimatePresence>
 
@@ -96,13 +101,15 @@ export default function App() {
         <Footer />
       </div>
 
-      {/* Floating Controls (only after invitation opens) */}
-      {opened && (
-        <>
-          <MusicPlayer />
-          <BackToTop onClick={() => scrollToSection("hero")} />
-        </>
-      )}
+      {/*
+        MusicPlayer must stay mounted even while hidden.
+        This lets OpeningInvitation start music from the original click event.
+      */}
+      {/* Music Player luôn được mount để giữ nhạc liên tục */}
+      <MusicPlayer ref={musicPlayerRef} visible={opened} />
+
+      {/* Back To Top chỉ xuất hiện sau khi mở thiệp */}
+      {opened && <BackToTop onClick={() => scrollToSection("hero")} />}
 
       {/* Toast Notification */}
       <AnimatePresence>

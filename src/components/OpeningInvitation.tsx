@@ -5,8 +5,8 @@ import { COUPLE_INFO } from "../data/weddingData";
 
 interface OpeningInvitationProps {
   onOpenComplete: () => void;
+  onStartMusic?: () => void;
 }
-
 type InvitationPhase = "sealed" | "breaking" | "sliding" | "zooming";
 
 const SPARKLES = [
@@ -21,7 +21,10 @@ const SPARKLES = [
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-export function OpeningInvitation({ onOpenComplete }: OpeningInvitationProps) {
+export function OpeningInvitation({
+  onOpenComplete,
+  onStartMusic,
+}: OpeningInvitationProps) {
   const [phase, setPhase] = useState<InvitationPhase>("sealed");
 
   const timersRef = useRef<number[]>([]);
@@ -44,6 +47,9 @@ export function OpeningInvitation({ onOpenComplete }: OpeningInvitationProps) {
     if (openingRef.current || phase !== "sealed") return;
 
     openingRef.current = true;
+
+    // Kích hoạt nhạc ngay trong thao tác click của người dùng
+    onStartMusic?.();
 
     const systemReducedMotion =
       typeof window !== "undefined" &&

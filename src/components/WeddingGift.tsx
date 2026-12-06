@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Check, Copy, QrCode, X } from "lucide-react";
+import { Check, Copy, QrCode, X, ExternalLink } from "lucide-react";
 import { BANK_GIFTS, BankGiftInfo } from "../data/weddingData";
 import { copyToClipboard } from "../utils/clipboard";
 import { SectionHeading } from "./SectionHeading";
@@ -156,7 +156,13 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                   transition={{ duration: 0.45 }}
                   className="group relative mt-6 h-40 w-40 cursor-pointer overflow-hidden rounded-xl border border-[#DFC59B] bg-white p-3 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8A6533]"
                 >
-                  <DeterministicQrGraphic seed={gift.accountNumber} />
+                  <img
+                    src={gift.qrCodeUrl}
+                    alt={`Mã QR chuyển khoản ${gift.sideLabel}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain"
+                  />
                   <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-[#2A221B]/85 py-1 text-[11px] font-medium text-[#FAF7F2] opacity-0 transition-opacity group-hover:opacity-100">
                     <QrCode className="h-3 w-3" />
                     Phóng to QR
@@ -170,7 +176,7 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                 <p className="mt-2 font-mono text-base font-semibold tracking-wider tabular-nums text-[#2A221B]">
                   {gift.accountNumber}
                 </p>
-                <p className="mt-2 text-xs text-[#6C5F53]">{gift.note}</p>
+                {/* <p className="mt-2 text-xs text-[#6C5F53]">{gift.note}</p> */}
 
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
                   <button
@@ -244,7 +250,12 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
               </h4>
 
               <div className="mx-auto mt-5 h-56 w-56 rounded-xl border border-[#E5DAC9] bg-white p-4 shadow-sm">
-                <DeterministicQrGraphic seed={activeQr.accountNumber} />
+                <img
+                  src={activeQr.qrCodeUrl}
+                  alt={`Mã QR chuyển khoản ${activeQr.sideLabel}`}
+                  decoding="async"
+                  className="h-full w-full object-contain"
+                />
               </div>
 
               <p className="mt-4 text-sm text-[#6C5F53]">{activeQr.bankName}</p>

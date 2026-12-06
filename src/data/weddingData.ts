@@ -35,6 +35,7 @@ export interface BankGiftInfo {
   accountNumber: string;
   branch: string;
   note: string;
+  qrCodeUrl?: string;
 }
 
 export interface GuestbookEntry {
@@ -361,19 +362,21 @@ export const BANK_GIFTS: BankGiftInfo[] = [
     id: 'bride-bank',
     sideLabel: 'Mừng Cưới Nhà Gái',
     holderName: 'VO NGUYEN KIM THU',
-    bankName: 'Techcombank · CN Sài Gòn',
-    accountNumber: '19036842105018',
+    bankName: 'Vietcombank',
+    accountNumber: '06011000538887',
     branch: 'TP. Hồ Chí Minh',
     note: 'Nội dung: Tên bạn + Chúc mừng Kim Thư & Đặng Đờ Dư',
+    qrCodeUrl: '/src/assets/images/qrcodau.png',
   },
   {
     id: 'groom-bank',
     sideLabel: 'Mừng Cưới Nhà Trai',
     holderName: 'DANG DO DU',
-    bankName: 'Vietcombank · CN An Giang',
-    accountNumber: '0011004589210',
+    bankName: 'MB Bank',
+    accountNumber: '7110127955283',
     branch: 'An Giang',
     note: 'Nội dung: Tên bạn + Chúc mừng Đặng Đờ Dư & Kim Thư',
+    qrCodeUrl: '/src/assets/images/qrchure.png',
   },
 ];
 
