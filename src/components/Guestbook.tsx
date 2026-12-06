@@ -237,7 +237,7 @@ export function Guestbook({ onToast }: GuestbookProps) {
               )}
             </div>
 
-            {/* <div>
+            <div>
               <label
                 htmlFor="gb-relation"
                 className="block text-xs font-medium tracking-wider text-[#2A221B] uppercase"
@@ -253,7 +253,7 @@ export function Guestbook({ onToast }: GuestbookProps) {
                 placeholder="Ví dụ: Bạn đại học, Đồng nghiệp..."
                 className="mt-1.5 w-full rounded-lg border border-[#D8CBB8] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#2A221B] outline-none focus:border-[#8A6533] focus:bg-white"
               />
-            </div> */}
+            </div>
 
             {/* AI Wish Composer Block */}
             {/* <div className="rounded-xl border border-[#E5DAC9] bg-[#F6F0E6] p-4">

@@ -62,38 +62,38 @@ export interface CeremonyVenueInfo {
 }
 
 export const WEDDING_IMAGES = {
-  hero: '/src/assets/images/wedding_hero_couple_1796437810082.jpg',
-  groom: '/src/assets/images/portrait_groom_1796437810395.jpg',
-  bride: '/src/assets/images/portrait_bride_1796437810308.jpg',
-  proposal: '/src/assets/images/story_proposal_1796437812770.jpg',
-  ceremony: '/src/assets/images/gallery_ceremony_1796437812501.jpg',
-  thankYou: '/src/assets/images/thank_you_evening_1796437811929.jpg',
-  memory1: '/src/assets/images/memory_1.jpg',
-  memory2: '/src/assets/images/memory_2.jpg',
-  memory3: '/src/assets/images/memory_3.jpg',
-  memory4: '/src/assets/images/memory_4.jpg',
-  memory5: '/src/assets/images/memory_5.jpg',
-  memory6: '/src/assets/images/memory_6.jpg',
-  memory7: '/src/assets/images/memory_7.jpg',
-  memory8: '/src/assets/images/memory_8.jpg',
-  memory9: '/src/assets/images/memory_9.jpg',
-  memory10: '/src/assets/images/memory_10.jpg',
-  memory11: '/src/assets/images/memory_11.jpg',
-  memory12: '/src/assets/images/memory_12.jpg',
-  memory13: '/src/assets/images/memory_13.jpg',
-  memory14: '/src/assets/images/memory_14.jpg',
-  memory15: '/src/assets/images/memory_15.jpg',
-  memory16: '/src/assets/images/memory_16.jpg',
-  memory17: '/src/assets/images/memory_17.jpg',
-  memory18: '/src/assets/images/memory_18.jpg',
-  memory19: '/src/assets/images/memory_19.jpg',
-  memory20: '/src/assets/images/memory_20.jpg',
-  memory21: '/src/assets/images/memory_21.jpg',
-  memory22: '/src/assets/images/memory_22.jpg',
-  memory23: '/src/assets/images/memory_23.jpg',
-  memory24: '/src/assets/images/memory_24.jpg',
-  memory25: '/src/assets/images/memory_25.jpg',
-  memory26: '/src/assets/images/memory_26.jpg',
+  hero: '/src/assets/images/wedding_hero_couple_1796437810082.webp',
+  groom: '/src/assets/images/portrait_groom_1796437810395.webp',
+  bride: '/src/assets/images/portrait_bride_1796437810308.webp',
+  proposal: '/src/assets/images/story_proposal_1796437812770.webp',
+  ceremony: '/src/assets/images/gallery_ceremony_1796437812501.webp',
+  thankYou: '/src/assets/images/thank_you_evening_1796437811929.webp',
+  memory1: '/src/assets/images/memory_1.webp',
+  memory2: '/src/assets/images/memory_2.webp',
+  memory3: '/src/assets/images/memory_3.webp',
+  memory4: '/src/assets/images/memory_4.webp',
+  memory5: '/src/assets/images/memory_5.webp',
+  memory6: '/src/assets/images/memory_6.webp',
+  memory7: '/src/assets/images/memory_7.webp',
+  memory8: '/src/assets/images/memory_8.webp',
+  memory9: '/src/assets/images/memory_9.webp',
+  memory10: '/src/assets/images/memory_10.webp',
+  memory11: '/src/assets/images/memory_11.webp',
+  memory12: '/src/assets/images/memory_12.webp',
+  memory13: '/src/assets/images/memory_13.webp',
+  memory14: '/src/assets/images/memory_14.webp',
+  memory15: '/src/assets/images/memory_15.webp',
+  memory16: '/src/assets/images/memory_16.webp',
+  memory17: '/src/assets/images/memory_17.webp',
+  memory18: '/src/assets/images/memory_18.webp',
+  memory19: '/src/assets/images/memory_19.webp',
+  memory20: '/src/assets/images/memory_20.webp',
+  memory21: '/src/assets/images/memory_21.webp',
+  memory22: '/src/assets/images/memory_22.webp',
+  memory23: '/src/assets/images/memory_23.webp',
+  memory24: '/src/assets/images/memory_24.webp',
+  memory25: '/src/assets/images/memory_25.webp',
+  memory26: '/src/assets/images/memory_26.webp',
 
 } as const;
 
@@ -267,6 +267,7 @@ export const LOVE_STORY: StoryChapter[] = [
 ];
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  
 
   {
     id: 'g-7',
@@ -377,26 +378,26 @@ export const BANK_GIFTS: BankGiftInfo[] = [
 ];
 
 export const INITIAL_GUESTBOOK: GuestbookEntry[] = [
-  {
-    id: 'gb-seed-1',
-    author: 'Gia đình Anh Tuấn & Chị Lan',
-    relation: 'Người thân Nhà Gái',
-    message:
-      'Chúc hai em Kim Thư và Đặng Đờ Dư trăm năm hạnh phúc, luôn yêu thương, thấu hiểu và đồng hành cùng nhau trên mọi nẻo đường.',
-    createdAt: '2026-12-01T09:15:00Z',
-  },
-  {
-    id: 'gb-seed-2',
-    author: 'Phạm Gia Huy',
-    relation: 'Bạn thân của Chú Rể',
-    message:
-      'Ngưỡng mộ hành trình của Đặng Đờ Dư và Kim Thư từ những ngày đầu tới hôm nay. Chúc hai bạn có hai ngày lễ cưới thật rộn ràng niềm vui!',
-    createdAt: '2026-12-02T14:40:00Z',
-  },
+  // {
+  //   id: 'gb-seed-1',
+  //   author: 'Phúc',
+  //   relation: 'Người thân Nhà Gái',
+  //   message:
+  //     'Chúc hai em Kim Thư và Đặng Đờ Dư trăm năm hạnh phúc, luôn yêu thương, thấu hiểu và đồng hành cùng nhau trên mọi nẻo đường.',
+  //   createdAt: '2026-12-01T09:15:00Z',
+  // },
+  // {
+  //   id: 'gb-seed-2',
+  //   author: 'Phan Hoàng Phúc',
+  //   relation: 'Bạn thân của Chú Rể',
+  //   message:
+  //     'Ngưỡng mộ hành trình của Đặng Đờ Dư và Kim Thư từ những ngày đầu tới hôm nay. Chúc hai bạn có hai ngày lễ cưới thật rộn ràng niềm vui!',
+  //   createdAt: '2026-12-02T14:40:00Z',
+  // },
   {
     id: 'gb-seed-3',
-    author: 'Ngọc Diệp',
-    relation: 'Bạn thân Cô Dâu',
+    author: 'Phan Hoàng Phúc',
+    relation: 'Bạn của chú rể',
     message:
       'Chúc cô dâu Kim Thư xinh đẹp luôn rạng rỡ, bình an và mãi giữ nụ cười hạnh phúc bên chú rể Đặng Đờ Dư.',
     createdAt: '2026-12-03T18:20:00Z',
