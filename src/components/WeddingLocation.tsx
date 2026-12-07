@@ -335,7 +335,7 @@ export function WeddingLocation() {
         <SectionHeading
           kicker="Our Wedding Venues"
           title="Địa Điểm Tổ Chức"
-          subtitle="Chúng tôi trân trọng kính mời bạn đến chung vui tại tư gia hai gia đình. Hãy xem vị trí và lịch trình bên dưới để thuận tiện cho việc di chuyển."
+          subtitle="Chúng tôi trân trọng kính mời quý khách đến chung vui tại tư gia hai gia đình. Hãy xem vị trí và lịch trình bên dưới để thuận tiện cho việc di chuyển."
         />
 
         <div className="mt-8">

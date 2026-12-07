@@ -480,7 +480,7 @@ export function OpeningInvitation({
                     sm:mt-3 sm:text-[11px]
                   "
                 >
-                  Trân trọng kính mời bạn đến chung vui
+                  Trân trọng kính mời quý khách đến chung vui
                 </p>
               </div>
             </motion.div>
