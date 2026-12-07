@@ -76,7 +76,8 @@ export function ThankYou() {
         </p>
 
         <h2 className="font-display mt-4 text-3xl font-normal italic leading-snug text-[#FAF7F2] sm:text-5xl">
-          Cảm ơn bạn đã là một phần trong ngày hạnh phúc nhất của chúng mình.
+          Cảm ơn quý khách đã là một phần trong ngày hạnh phúc nhất của chúng
+          mình.
         </h2>
 
         <motion.p
@@ -84,7 +85,7 @@ export function ThankYou() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, delay: 0.25 }}
-          className="font-script mt-7 text-5xl text-[#F2D8AE] drop-shadow-[0_4px_24px_rgba(242,216,174,0.45)] sm:text-6xl"
+          className="font-script mt-7 text-4xl text-[#F2D8AE] drop-shadow-[0_4px_24px_rgba(242,216,174,0.45)] sm:text-6xl"
         >
           {COUPLE_INFO.groom.shortName} &amp; {COUPLE_INFO.bride.shortName}
         </motion.p>

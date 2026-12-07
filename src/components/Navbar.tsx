@@ -9,7 +9,7 @@ interface NavbarProps {
 const NAV_ITEMS = [
   { id: "schedule", label: "Lịch trình" },
   { id: "location", label: "Địa điểm" },
-  { id: "story", label: "Câu chuyện" },
+  // { id: "story", label: "Câu chuyện" },
   { id: "gallery", label: "Album ảnh" },
   { id: "guestbook", label: "Lưu bút" },
   { id: "gift", label: "Mừng cưới" },

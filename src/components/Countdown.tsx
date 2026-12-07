@@ -81,7 +81,7 @@ export function Countdown() {
 
   return (
     <section
-      id="countdown"
+      id="schedule"
       className="relative isolate overflow-hidden bg-[#201812] py-24 text-[#FAF7F2] sm:py-28 lg:py-32"
     >
       {/* ====================================== */}

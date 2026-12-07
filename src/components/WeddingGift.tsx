@@ -11,7 +11,6 @@ import {
   QrCode,
   Wallet,
   X,
-  AlertCircle,
 } from "lucide-react";
 
 import { BANK_GIFTS, type BankGiftInfo } from "../data/weddingData";
@@ -31,28 +30,42 @@ interface BankApp {
 }
 
 const BANK_APPS: BankApp[] = [
-  { id: "vcb", name: "Vietcombank Digibank", shortName: "VCB" },
-  { id: "mb", name: "MB Bank", shortName: "MB" },
-  { id: "bidv", name: "BIDV SmartBanking", shortName: "BIDV" },
-  { id: "tcb", name: "Techcombank Mobile", shortName: "TCB" },
-  { id: "acb", name: "ACB ONE", shortName: "ACB" },
   { id: "icb", name: "VietinBank iPay", shortName: "ICB" },
-  { id: "vpb", name: "VPBank NEO", shortName: "VP" },
-  { id: "tpb", name: "TPBank Mobile", shortName: "TP" },
+  { id: "bidv", name: "BIDV SmartBanking", shortName: "BIDV" },
   { id: "ocb", name: "OCB OMNI", shortName: "OCB" },
-  { id: "vba", name: "Agribank Plus", shortName: "AGR" },
+  { id: "acb", name: "ACB ONE", shortName: "ACB" },
+  { id: "mb", name: "MB Bank", shortName: "MB" },
+  { id: "vcb", name: "Vietcombank Digibank", shortName: "VCB" },
+  { id: "tcb", name: "Techcombank Mobile", shortName: "TCB" },
+  { id: "vpb", name: "VPBank NEO", shortName: "VPB" },
   { id: "vib-2", name: "MyVIB", shortName: "VIB" },
-  { id: "lpb", name: "LPBank", shortName: "LPB" },
   { id: "shb", name: "SHB SAHA", shortName: "SHB" },
+  { id: "lpb", name: "LPBank", shortName: "LPB" },
+  { id: "seab", name: "SeAMobile", shortName: "SEA" },
+  { id: "scb", name: "SCB Mobile Banking", shortName: "SCB" },
+  { id: "cake", name: "CAKE", shortName: "CAKE" },
+  { id: "hdb", name: "HDBank", shortName: "HDB" },
+  { id: "vba", name: "Agribank Plus", shortName: "AGR" },
+  { id: "tpb", name: "TPBank Mobile", shortName: "TPB" },
+  { id: "timo", name: "Timo by BVBank", shortName: "TIMO" },
+  { id: "vib", name: "MyVIB", shortName: "VIB" },
+  { id: "shbvn", name: "Shinhan SOL Việt Nam", shortName: "SHINHAN" },
+  { id: "nab", name: "Nam A Bank Open Banking", shortName: "NAB" },
+  { id: "abb", name: "ABBank", shortName: "ABB" },
+  { id: "eib", name: "Eximbank EDigi", shortName: "EIB" },
+  { id: "coopbank", name: "Co-opBank Mobile Banking", shortName: "COOP" },
+  { id: "pvcb", name: "PVConnect", shortName: "PVCB" },
+  { id: "wvn", name: "Woori WON Vietnam", shortName: "WOORI" },
+  { id: "klb", name: "KienlongBank Plus", shortName: "KLB" },
+  { id: "bvb", name: "BAOVIET Smart", shortName: "BVB" },
+  { id: "vab", name: "Vietbank Digital Plus", shortName: "VAB" },
+  { id: "ncb", name: "NCB iziMobile", shortName: "NCB" },
+  { id: "acb-biz", name: "ACB ONE Biz", shortName: "ACB BIZ" },
+  { id: "mbv", name: "MBV Bank", shortName: "MBV" },
+  { id: "pbvn", name: "PB engage VN", shortName: "PB" },
+  { id: "sgicb", name: "SAIGONBANK Smart Banking", shortName: "SGB" },
+  { id: "cimb", name: "Octo by CIMB Vietnam", shortName: "CIMB" },
 ];
-
-const formatMoney = (value: string) => {
-  const amount = Number(value);
-
-  if (!value || !Number.isFinite(amount)) return "";
-
-  return new Intl.NumberFormat("vi-VN").format(amount) + " đ";
-};
 
 export function WeddingGift({ onToast }: WeddingGiftProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -60,12 +73,11 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
   const [transferGift, setTransferGift] = useState<BankGiftInfo | null>(null);
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(null);
-  const [transferAmount, setTransferAmount] = useState("");
   const [selectedBank, setSelectedBank] = useState<BankApp | null>(null);
-  const [amountError, setAmountError] = useState("");
 
   const copyTimerRef = useRef<number | null>(null);
 
+  // Dọn bộ đếm sao chép khi component bị hủy
   useEffect(() => {
     return () => {
       if (copyTimerRef.current !== null) {
@@ -74,7 +86,7 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
     };
   }, []);
 
-  // Lock body scroll and support Escape
+  // Khóa cuộn trang khi mở modal và hỗ trợ phím Escape
   useEffect(() => {
     if (!activeQr && !transferGift) return;
 
@@ -87,7 +99,6 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
         setTransferGift(null);
         setPaymentMethod(null);
         setSelectedBank(null);
-        setAmountError("");
       }
     };
 
@@ -99,7 +110,7 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
     };
   }, [activeQr, transferGift]);
 
-  // Copy bank account
+  // Sao chép số tài khoản
   const handleCopyAccount = async (gift: BankGiftInfo) => {
     const success = await copyToClipboard(gift.accountNumber);
 
@@ -121,25 +132,22 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
     }, 2400);
   };
 
-  // Open payment selector
+  // Mở cửa sổ chuyển khoản
   const openTransfer = (gift: BankGiftInfo) => {
     setActiveQr(null);
     setPaymentMethod(null);
-    setTransferAmount("");
     setSelectedBank(null);
-    setAmountError("");
     setTransferGift(gift);
   };
 
-  // Close payment selector
+  // Đóng cửa sổ chuyển khoản
   const closeTransfer = () => {
     setTransferGift(null);
     setPaymentMethod(null);
     setSelectedBank(null);
-    setAmountError("");
   };
 
-  // Download QR image
+  // Tải ảnh QR
   const handleDownloadQr = (gift: BankGiftInfo) => {
     if (!gift.qrCodeUrl) {
       onToast("Không tìm thấy ảnh mã QR.");
@@ -158,54 +166,75 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
     onToast("Đã yêu cầu tải ảnh QR.");
   };
 
-  // Create VietQR payment URL
-  const buildBankPaymentUrl = (
-    gift: BankGiftInfo,
-    appId: string,
-  ): string | null => {
-    const amount = Number(transferAmount);
-
-    if (!transferAmount.trim()) {
-      setAmountError("Vui lòng nhập số tiền muốn mừng cưới.");
-      onToast("Bạn chưa nhập số tiền chuyển khoản.");
-      return null;
-    }
-
-    if (!Number.isSafeInteger(amount) || amount <= 0) {
-      setAmountError("Số tiền không hợp lệ. Vui lòng kiểm tra lại.");
-      onToast("Số tiền chuyển khoản không hợp lệ.");
-      return null;
-    }
-
+  // Tạo đường dẫn VietQR không kèm số tiền và nội dung chuyển khoản
+  const buildBankPaymentUrl = (gift: BankGiftInfo, appId: string) => {
     if (!gift.bankCode) {
-      onToast("Không tìm thấy mã ngân hàng của người nhận.");
-      return null;
+      throw new Error("Tài khoản chưa được cấu hình mã ngân hàng.");
+    }
+
+    if (!gift.accountNumber.trim()) {
+      throw new Error("Chưa có số tài khoản nhận tiền.");
     }
 
     const params = new URLSearchParams({
-      app: appId,
-      ba: `${gift.accountNumber}@${gift.bankCode.toLowerCase()}`,
-      am: String(amount),
-      tn: gift.note || "Chuc mung dam cuoi",
-      bn: gift.holderName,
+      app: appId.trim().toLowerCase(),
+      ba: `${gift.accountNumber.trim()}@${gift.bankCode.trim().toLowerCase()}`,
+      bn: gift.holderName.trim(),
       url: window.location.href,
     });
 
+    // Không truyền am: khách tự nhập số tiền trong ngân hàng.
+    // Không truyền tn: khách tự nhập lời chúc trong ngân hàng.
     return `https://dl.vietqr.io/pay?${params.toString()}`;
   };
 
-  // Confirm bank transfer
-  const handleBankTransfer = () => {
-    if (!transferGift || !selectedBank) {
-      onToast("Vui lòng chọn ngân hàng trước.");
+  // Mở ứng dụng ngân hàng
+  const handleBankTransfer = (app: BankApp) => {
+    if (!transferGift) return;
+
+    if (!app?.id) {
+      onToast("Vui lòng chọn ứng dụng ngân hàng.");
       return;
     }
 
-    const paymentUrl = buildBankPaymentUrl(transferGift, selectedBank.id);
+    try {
+      const paymentUrl = buildBankPaymentUrl(transferGift, app.id);
 
-    if (!paymentUrl) return;
+      // Chuyển đến VietQR để thử mở ứng dụng ngân hàng
+      window.location.assign(paymentUrl);
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Không thể tạo liên kết chuyển khoản.";
 
-    window.location.assign(paymentUrl);
+      onToast(message);
+    }
+  };
+
+  // Thành phần hiển thị ảnh QR
+  const renderQrImage = (gift: BankGiftInfo, size: string = "h-52 w-52") => {
+    if (!gift.qrCodeUrl) {
+      return (
+        <div
+          className={`${size} flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#DFC59B] bg-white text-[#8A8177]`}
+        >
+          <QrCode className="h-10 w-10" />
+          <span className="text-xs">Chưa có ảnh mã QR</span>
+        </div>
+      );
+    }
+
+    return (
+      <img
+        src={gift.qrCodeUrl}
+        alt={`Mã QR chuyển khoản ${gift.sideLabel}`}
+        className={`${size} object-contain`}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+      />
+    );
   };
 
   return (
@@ -241,16 +270,20 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                   aria-label={`Phóng to mã QR ${gift.sideLabel}`}
                   whileHover={{ scale: 1.035 }}
                   whileTap={{ scale: 0.97 }}
-                  className="group relative mt-6 h-44 w-44 cursor-pointer overflow-hidden rounded-xl border border-[#DFC59B] bg-white p-3 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8A6533] sm:h-48 sm:w-48"
+                  className="group relative mt-6 flex h-44 w-44 cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-[#DFC59B] bg-white p-3 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8A6533] sm:h-48 sm:w-48"
                 >
-                  <img
-                    src={gift.qrCodeUrl}
-                    alt={`Mã QR chuyển khoản ${gift.sideLabel}`}
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                    className="h-full w-full object-contain"
-                  />
+                  {gift.qrCodeUrl ? (
+                    <img
+                      src={gift.qrCodeUrl}
+                      alt={`Mã QR chuyển khoản ${gift.sideLabel}`}
+                      loading="lazy"
+                      decoding="async"
+                      draggable={false}
+                      className="h-full w-full object-contain"
+                    />
+                  ) : (
+                    <QrCode className="h-12 w-12 text-[#B69B7D]" />
+                  )}
 
                   <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-[#2A221B]/85 py-2 text-[11px] font-medium text-[#FAF7F2] opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
                     <QrCode className="h-3 w-3" />
@@ -268,15 +301,9 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                   {gift.accountNumber}
                 </p>
 
-                {gift.branch && (
+                {/* {gift.branch && (
                   <p className="mt-1 text-xs text-[#8A8177]">{gift.branch}</p>
-                )}
-
-                {gift.note && (
-                  <p className="mt-3 max-w-xs text-xs leading-relaxed text-[#6C5F53]">
-                    {gift.note}
-                  </p>
-                )}
+                )} */}
 
                 <button
                   type="button"
@@ -402,8 +429,8 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
               {!paymentMethod && (
                 <>
                   <p className="mt-6 text-sm leading-relaxed text-[#6C5F53]">
-                    Chọn ứng dụng bạn đang sử dụng để gửi tiền mừng cưới trực
-                    tiếp đến tài khoản {transferGift.bankName}.
+                    Chọn phương thức bạn muốn sử dụng để gửi tiền mừng cưới đến
+                    tài khoản {transferGift.bankName}.
                   </p>
 
                   <div className="mt-5 grid grid-cols-1 gap-3">
@@ -415,12 +442,14 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#A50064] text-2xl font-bold text-white">
                         M
                       </div>
+
                       <div className="min-w-0 flex-1">
                         <p className="font-semibold text-[#2A221B]">MoMo</p>
                         <p className="mt-1 text-xs text-[#6C5F53]">
-                          Quét mã VietQR bằng ví MoMo
+                          Quét mã QR bằng ví MoMo
                         </p>
                       </div>
+
                       <ChevronRight className="h-5 w-5 text-[#B69B7D]" />
                     </button>
 
@@ -432,12 +461,14 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0878E8] text-2xl font-bold text-white">
                         Z
                       </div>
+
                       <div className="min-w-0 flex-1">
                         <p className="font-semibold text-[#2A221B]">ZaloPay</p>
                         <p className="mt-1 text-xs text-[#6C5F53]">
                           Quét QR hoặc chọn ảnh từ thư viện
                         </p>
                       </div>
+
                       <ChevronRight className="h-5 w-5 text-[#B69B7D]" />
                     </button>
 
@@ -449,14 +480,16 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#16865B] text-white">
                         <Landmark className="h-6 w-6" />
                       </div>
+
                       <div className="min-w-0 flex-1">
                         <p className="font-semibold text-[#2A221B]">
                           Ngân hàng / VietQR
                         </p>
                         <p className="mt-1 text-xs text-[#6C5F53]">
-                          Chọn ứng dụng ngân hàng để chuyển tiền
+                          Quét mã QR hoặc mở ứng dụng ngân hàng
                         </p>
                       </div>
+
                       <ChevronRight className="h-5 w-5 text-[#B69B7D]" />
                     </button>
                   </div>
@@ -464,8 +497,8 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                   <div className="mt-5 flex gap-2 rounded-xl bg-[#F3EDE3] p-3">
                     <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#8A6533]" />
                     <p className="text-[11px] leading-relaxed text-[#6C5F53]">
-                      Vui lòng kiểm tra kỹ thông tin người nhận trước khi xác
-                      nhận giao dịch.
+                      Bạn có thể tự chọn số tiền và viết lời chúc trong ứng dụng
+                      ngân hàng trước khi xác nhận giao dịch.
                     </p>
                   </div>
                 </>
@@ -478,41 +511,36 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#A50064] text-xl font-bold text-white">
                       M
                     </div>
+
                     <div>
                       <p className="font-semibold text-[#2A221B]">
                         Chuyển tiền bằng MoMo
                       </p>
                       <p className="text-xs text-[#6C5F53]">
-                        Sử dụng mã VietQR ngân hàng
+                        Sử dụng mã QR tài khoản ngân hàng
                       </p>
                     </div>
                   </div>
 
-                  {transferGift.qrCodeUrl && (
-                    <div className="mx-auto mt-5 w-fit rounded-2xl border border-[#E5DAC9] bg-white p-3 shadow-sm">
-                      <img
-                        src={transferGift.qrCodeUrl}
-                        alt="VietQR chuyển khoản qua MoMo"
-                        className="h-52 w-52 object-contain"
-                        decoding="async"
-                      />
-                    </div>
-                  )}
+                  <div className="mx-auto mt-5 flex w-fit items-center justify-center rounded-2xl border border-[#E5DAC9] bg-white p-3 shadow-sm">
+                    {renderQrImage(transferGift)}
+                  </div>
 
                   <div className="mt-5 rounded-xl bg-[#F3EDE3] p-4">
                     <p className="text-sm font-semibold text-[#2A221B]">
                       Các bước thực hiện
                     </p>
+
                     <ol className="mt-3 space-y-2.5 text-xs leading-relaxed text-[#6C5F53]">
                       <li>01. Mở ứng dụng MoMo trên điện thoại.</li>
-                      <li>02. Chọn tính năng Quét mã QR chuyển tiền.</li>
+                      <li>02. Chọn tính năng Quét mã QR.</li>
                       <li>
-                        03. Quét mã VietQR hoặc chọn ảnh QR từ thư viện nếu ứng
-                        dụng hỗ trợ.
+                        03. Quét mã QR hoặc chọn ảnh QR từ thư viện nếu ứng dụng
+                        hỗ trợ.
                       </li>
                       <li>
-                        04. Nhập số tiền, kiểm tra người nhận và xác nhận giao
-                        dịch.
+                        04. Tự nhập số tiền và lời chúc, kiểm tra người nhận rồi
+                        xác nhận giao dịch.
                       </li>
                     </ol>
                   </div>
@@ -535,38 +563,33 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0878E8] text-xl font-bold text-white">
                       Z
                     </div>
+
                     <div>
                       <p className="font-semibold text-[#2A221B]">
                         Chuyển tiền bằng ZaloPay
                       </p>
                       <p className="text-xs text-[#6C5F53]">
-                        Quét VietQR từ ứng dụng
+                        Quét mã QR tài khoản ngân hàng
                       </p>
                     </div>
                   </div>
 
-                  {transferGift.qrCodeUrl && (
-                    <div className="mx-auto mt-5 w-fit rounded-2xl border border-[#E5DAC9] bg-white p-3 shadow-sm">
-                      <img
-                        src={transferGift.qrCodeUrl}
-                        alt="VietQR chuyển khoản qua ZaloPay"
-                        className="h-52 w-52 object-contain"
-                        decoding="async"
-                      />
-                    </div>
-                  )}
+                  <div className="mx-auto mt-5 flex w-fit items-center justify-center rounded-2xl border border-[#E5DAC9] bg-white p-3 shadow-sm">
+                    {renderQrImage(transferGift)}
+                  </div>
 
                   <div className="mt-5 rounded-xl bg-[#F3EDE3] p-4">
                     <p className="text-sm font-semibold text-[#2A221B]">
                       Các bước thực hiện
                     </p>
+
                     <ol className="mt-3 space-y-2.5 text-xs leading-relaxed text-[#6C5F53]">
                       <li>01. Mở ZaloPay hoặc Zalo trên điện thoại.</li>
                       <li>02. Chọn chức năng Quét mã QR.</li>
-                      <li>03. Chọn hình ảnh QR đã lưu hoặc quét trực tiếp.</li>
+                      <li>03. Quét mã hoặc chọn hình ảnh QR đã lưu.</li>
                       <li>
-                        04. Kiểm tra người nhận, nhập số tiền và xác nhận chuyển
-                        khoản.
+                        04. Tự nhập số tiền và lời chúc, kiểm tra thông tin
+                        người nhận rồi xác nhận.
                       </li>
                     </ol>
                   </div>
@@ -589,69 +612,45 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#16865B] text-white">
                       <Landmark className="h-5 w-5" />
                     </div>
+
                     <div>
                       <p className="font-semibold text-[#2A221B]">
-                        Chọn ngân hàng
+                        Chuyển khoản ngân hàng
                       </p>
                       <p className="text-xs text-[#6C5F53]">
-                        Mở ứng dụng ngân hàng qua VietQR
+                        Quét mã QR hoặc chọn ứng dụng ngân hàng
                       </p>
                     </div>
                   </div>
 
-                  {/* AMOUNT */}
-                  <div className="mt-5">
-                    <label
-                      htmlFor="wedding-transfer-amount"
-                      className="mb-2 block text-sm font-semibold text-[#2A221B]"
+                  {/* QR CODE */}
+                  <div className="mt-5 rounded-2xl border border-[#E5DAC9] bg-white p-5">
+                    <p className="text-center text-sm font-semibold text-[#2A221B]">
+                      Mã QR chuyển khoản
+                    </p>
+
+                    <div className="mx-auto mt-4 flex w-fit items-center justify-center rounded-xl border border-[#E5DAC9] bg-white p-3 shadow-sm">
+                      {renderQrImage(transferGift, "h-56 w-56")}
+                    </div>
+
+                    <p className="mt-4 text-center text-xs leading-relaxed text-[#6C5F53]">
+                      Mở ứng dụng ngân hàng và quét mã QR phía trên. Bạn tự nhập
+                      số tiền cùng lời chúc muốn gửi.
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadQr(transferGift)}
+                      className="mt-4 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#DFC59B] px-5 py-2.5 text-sm font-semibold text-[#8A6533] transition-colors hover:bg-[#F3EDE3]"
                     >
-                      Số tiền muốn mừng (VNĐ)
-                    </label>
-
-                    <input
-                      id="wedding-transfer-amount"
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete="off"
-                      value={transferAmount}
-                      onChange={(event) => {
-                        setTransferAmount(
-                          event.target.value.replace(/\D/g, ""),
-                        );
-                        setAmountError("");
-                      }}
-                      placeholder="1000000"
-                      className={`w-full rounded-xl border bg-white px-4 py-3 text-base font-semibold text-[#2A221B] outline-none transition-colors placeholder:font-normal placeholder:text-[#B8ADA0] ${
-                        amountError
-                          ? "border-red-500 focus:ring-2 focus:ring-red-200"
-                          : "border-[#DFC59B] focus:border-[#8A6533] focus:ring-2 focus:ring-[#DFC59B]/40"
-                      }`}
-                    />
-
-                    {transferAmount && (
-                      <p className="mt-2 text-xs font-medium text-[#8A6533]">
-                        {formatMoney(transferAmount)}
-                      </p>
-                    )}
-
-                    <AnimatePresence>
-                      {amountError && (
-                        <motion.p
-                          initial={{ opacity: 0, y: -5 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -5 }}
-                          className="mt-2 flex items-center gap-2 text-xs font-medium text-red-600"
-                        >
-                          <AlertCircle className="h-4 w-4 shrink-0" />
-                          {amountError}
-                        </motion.p>
-                      )}
-                    </AnimatePresence>
+                      <Download className="h-4 w-4" />
+                      Tải ảnh mã QR
+                    </button>
                   </div>
 
                   {/* BANK APPS */}
                   <p className="mb-3 mt-6 text-xs font-semibold uppercase tracking-wider text-[#8A6533]">
-                    Ứng dụng ngân hàng
+                    Hoặc mở ứng dụng ngân hàng
                   </p>
 
                   <div className="grid grid-cols-2 gap-3">
@@ -678,6 +677,7 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                             <p className="text-xs font-semibold leading-snug text-[#2A221B]">
                               {app.name}
                             </p>
+
                             <p className="mt-1 text-[10px] text-[#8A8177]">
                               {isSelected
                                 ? "Đã chọn ngân hàng"
@@ -695,7 +695,7 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                     })}
                   </div>
 
-                  {/* SELECTED BANK AND CONFIRM BUTTON */}
+                  {/* CONFIRM */}
                   <AnimatePresence>
                     {selectedBank && (
                       <motion.div
@@ -706,28 +706,26 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                       >
                         <div className="rounded-xl border border-[#DFC59B] bg-white p-4">
                           <p className="text-xs text-[#8A8177]">
-                            Ngân hàng đã chọn
+                            Ứng dụng đã chọn
                           </p>
+
                           <p className="mt-1 font-semibold text-[#2A221B]">
                             {selectedBank.name}
                           </p>
-                          <p className="mt-2 text-xs text-[#6C5F53]">
-                            Số tiền chuyển khoản:{" "}
-                            <span className="font-semibold text-[#8A6533]">
-                              {transferAmount
-                                ? formatMoney(transferAmount)
-                                : "Chưa nhập số tiền"}
-                            </span>
+
+                          <p className="mt-2 text-xs leading-relaxed text-[#6C5F53]">
+                            Ứng dụng sẽ được mở để bạn tự nhập số tiền và nội
+                            dung chuyển khoản.
                           </p>
                         </div>
 
                         <button
                           type="button"
-                          onClick={handleBankTransfer}
+                          onClick={() => handleBankTransfer(selectedBank)}
                           className="mt-4 flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#8A6533] px-6 py-3 text-sm font-semibold text-white shadow-md transition-all hover:bg-[#6F502A] hover:shadow-lg active:scale-[0.98]"
                         >
                           <Wallet className="h-5 w-5" />
-                          Chuyển tiền ngay
+                          Mở {selectedBank.shortName}
                           <ChevronRight className="h-4 w-4" />
                         </button>
                       </motion.div>
@@ -736,11 +734,12 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
 
                   <div className="mt-5 flex gap-2 rounded-xl bg-[#F3EDE3] p-3">
                     <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#8A6533]" />
+
                     <p className="text-[11px] leading-relaxed text-[#6C5F53]">
-                      Liên kết VietQR sẽ mở ứng dụng ngân hàng được chọn. Khả
-                      năng tự điền thông tin tùy từng ứng dụng. Luôn kiểm tra
-                      tên người nhận, số tài khoản và số tiền trước khi xác
-                      nhận.
+                      Mã QR chỉ chứa thông tin tài khoản nhận tiền. Số tiền và
+                      lời chúc không được thiết lập sẵn. Bạn có thể tự nhập
+                      trong ứng dụng ngân hàng. Vui lòng kiểm tra kỹ tên người
+                      nhận trước khi xác nhận.
                     </p>
                   </div>
                 </div>
@@ -753,7 +752,6 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                   onClick={() => {
                     setPaymentMethod(null);
                     setSelectedBank(null);
-                    setAmountError("");
                   }}
                   className="mt-5 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#DFC59B] px-5 py-3 text-sm font-medium text-[#6C5F53] transition-colors hover:bg-[#F3EDE3]"
                 >
@@ -805,22 +803,19 @@ export function WeddingGift({ onToast }: WeddingGiftProps) {
                 {activeQr.holderName}
               </h4>
 
-              {activeQr.qrCodeUrl && (
-                <div className="mx-auto mt-5 flex w-fit items-center justify-center rounded-xl border border-[#E5DAC9] bg-white p-3 shadow-sm">
-                  <img
-                    src={activeQr.qrCodeUrl}
-                    alt={`Mã QR chuyển khoản ${activeQr.sideLabel}`}
-                    className="h-56 w-56 object-contain"
-                    decoding="async"
-                    draggable={false}
-                  />
-                </div>
-              )}
+              <div className="mx-auto mt-5 flex w-fit items-center justify-center rounded-xl border border-[#E5DAC9] bg-white p-3 shadow-sm">
+                {renderQrImage(activeQr, "h-56 w-56")}
+              </div>
 
               <p className="mt-4 text-sm text-[#6C5F53]">{activeQr.bankName}</p>
 
               <p className="mt-1 font-mono text-base font-semibold tabular-nums text-[#2A221B]">
                 {activeQr.accountNumber}
+              </p>
+
+              <p className="mt-3 text-xs leading-relaxed text-[#6C5F53]">
+                Quét mã QR và tự nhập số tiền cùng lời chúc trong ứng dụng ngân
+                hàng.
               </p>
 
               <button

@@ -1,11 +1,11 @@
-import { COUPLE_INFO } from '../data/weddingData';
+import { COUPLE_INFO } from "../data/weddingData";
 
 export function Footer() {
   return (
     <footer className="border-t border-[#E5DAC9] bg-[#FAF7F2] py-10 text-center text-xs text-[#6C5F53]">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <p className="font-display text-lg font-medium text-[#2A221B]">
-          {COUPLE_INFO.bride.fullName} &amp; {COUPLE_INFO.groom.fullName}
+          {COUPLE_INFO.groom.shortName} &amp; {COUPLE_INFO.bride.shortName}
         </p>
         <p className="mt-1.5">
           {COUPLE_INFO.displayDateRange} · Tư gia Nhà Gái &amp; Tư gia Nhà Trai

@@ -96,6 +96,7 @@ export const WEDDING_IMAGES = {
   memory24: '/src/assets/images/memory_24.webp',
   memory25: '/src/assets/images/memory_25.webp',
   memory26: '/src/assets/images/memory_26.webp',
+  memory27: '/src/assets/images/memory_27.webp',
 
 } as const;
 
@@ -135,7 +136,7 @@ export const COUPLE_INFO = {
   groomWeddingEndIso: '2026-12-20T15:00:00+07:00',
   displayDateRange: '19 – 20 . 12 . 2026',
   lunarDateRange: '11 – 12 Tháng 11 Năm Bính Ngọ',
-  hashtag: '#KimThuDangDoDu2026',
+  hashtag: '#DoDu&KimThu',
 };
 
 export const CEREMONY_VENUES: CeremonyVenueInfo[] = [
@@ -145,7 +146,7 @@ export const CEREMONY_VENUES: CeremonyVenueInfo[] = [
     sideTitle: 'Tư Gia Nhà Gái',
     dateLabel: 'Thứ Bảy, 19 . 12 . 2026',
     lunarDate: 'Ngày 11 Tháng 11 Năm Bính Ngọ',
-    timeLabel: '10:30 — Đón khách · 11:30 — Khai tiệc',
+    timeLabel: 'Bắt đầu từ 10 giờ',
     isoStart: COUPLE_INFO.brideWeddingDateIso,
     isoEnd: COUPLE_INFO.brideWeddingEndIso,
     address: 'Ấp long tả, xã Long Khánh, tỉnh Đồng Tháp',
@@ -161,7 +162,7 @@ export const CEREMONY_VENUES: CeremonyVenueInfo[] = [
     sideTitle: 'Tư Gia Nhà Trai',
     dateLabel: 'Chủ Nhật, 20 . 12 . 2026',
     lunarDate: 'Ngày 12 Tháng 11 Năm Bính Ngọ',
-    timeLabel: '11:00 — Đón khách · 12:00 — Khai tiệc',
+    timeLabel: 'Bắt đầu từ 10 giờ',
     isoStart: COUPLE_INFO.groomWeddingDateIso,
     isoEnd: COUPLE_INFO.groomWeddingEndIso,
     address: 'Ấp long tả, xã Long Khánh, tỉnh Đồng Tháp',
@@ -272,32 +273,32 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   
 
   {
-    id: 'g-7',
-    src: WEDDING_IMAGES.memory1,
+    id: 'g-1',
+    src: WEDDING_IMAGES.memory27,
     title: 'Kỷ Niệm 1',
     caption: 'Khoảnh khắc đáng nhớ trong hành trình yêu thương.',
     aspect: 'square',
     objectPosition: 'center',
   },
   {
-    id: 'g-8',
-    src: WEDDING_IMAGES.memory2,
+    id: 'g-2',
+    src: WEDDING_IMAGES.memory18,
     title: 'Kỷ Niệm 2',
     caption: 'Những nụ cười và ánh mắt trao nhau.',
     aspect: 'square',
     objectPosition: 'center',
   },
   {
-    id: 'g-9',
-    src: WEDDING_IMAGES.memory3,
+    id: 'g-3',
+    src: WEDDING_IMAGES.memory19,
     title: 'Kỷ Niệm 3',
     caption: 'Những khoảnh khắc giản dị nhưng đầy ý nghĩa.',
     aspect: 'square',
     objectPosition: 'center',
   },
   {
-    id: "g-10",
-    src: WEDDING_IMAGES.memory4,
+    id: "g-4",
+    src: WEDDING_IMAGES.memory20,
     title: "Ánh Mắt Trao Lời Yêu",
     caption: "Một ánh nhìn dịu dàng, thay cho ngàn lời muốn nói.",
     aspect: "portrait",
@@ -306,8 +307,8 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
 
 
   {
-    id: "g-21",
-    src: WEDDING_IMAGES.memory15,
+    id: "g-5",
+    src: WEDDING_IMAGES.memory21,
     title: "Cùng Nhau Qua Tháng Năm",
     caption: "Mong rằng những khoảnh khắc đẹp sẽ còn tiếp nối trên chặng đường dài.",
     aspect: "portrait",
@@ -315,8 +316,8 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
 
   {
-    id: "g-23",
-    src: WEDDING_IMAGES.memory17,
+    id: "g-6",
+    src: WEDDING_IMAGES.memory8,
     title: "Nụ Cười Ngày Hạnh Phúc",
     caption: "Niềm vui được nhân đôi khi có những người thân yêu cùng sẻ chia.",
     aspect: "portrait",
@@ -325,13 +326,159 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
 
 
   {
-    id: "g-26",
-    src: WEDDING_IMAGES.memory20,
+    id: "g-7",
+    src: WEDDING_IMAGES.memory10,
     title: "Mãi Là Ngày Đặc Biệt",
     caption: "Một kỷ niệm đẹp sẽ luôn ở lại trong trái tim của hai chúng mình.",
     aspect: "portrait",
     objectPosition: "center",
   },
+  {
+    id: "g-8",
+    src: WEDDING_IMAGES.memory11,
+    title: "Khoảnh Khắc Bên Nhau",
+    caption: "Những giây phút giản dị nhưng đầy ắp yêu thương.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+  {
+    id: "g-9",
+    src: WEDDING_IMAGES.memory13,
+    title: "Bên Nhau Mãi Mãi",  
+  caption: "Hạnh phúc là khi được nắm tay nhau đi qua mọi mùa nắng mưa.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+  {
+    id: "g-10",
+    src: WEDDING_IMAGES.memory3,
+    title: "Hạnh Phúc Bên Nhau",
+    caption: "Mỗi khoảnh khắc bên nhau đều là một kỷ niệm đáng nhớ.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+  {
+    id: "g-11",
+    src: WEDDING_IMAGES.memory6,
+    title: "Tình Yêu Vĩnh Cửu",
+    caption: "Một tình yêu bền chặt, vượt qua mọi thử thách và thời gian.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+  {
+    id: "g-12", 
+    src: WEDDING_IMAGES.memory16,
+    title: "Khoảnh Khắc Đáng Nhớ",
+    caption: "Những khoảnh khắc giản dị nhưng đầy ắp yêu thương.",
+    aspect: "portrait",
+    objectPosition: "center",
+  }
+];
+
+export const GALLERY_PHOTOS_2: GalleryPhoto[] = [
+  
+
+  {
+    id: 'g-1',
+    src: WEDDING_IMAGES.memory26,
+    title: 'Kỷ Niệm 1',
+    caption: 'Khoảnh khắc đáng nhớ trong hành trình yêu thương.',
+    aspect: 'square',
+    objectPosition: 'center',
+  },
+  {
+    id: 'g-2',
+    src: WEDDING_IMAGES.memory3,
+    title: 'Kỷ Niệm 2',
+    caption: 'Những nụ cười và ánh mắt trao nhau.',
+    aspect: 'square',
+    objectPosition: 'center',
+  },
+  {
+    id: 'g-3',
+    src: WEDDING_IMAGES.memory8,
+    title: 'Kỷ Niệm 3',
+    caption: 'Những khoảnh khắc giản dị nhưng đầy ý nghĩa.',
+    aspect: 'square',
+    objectPosition: 'center',
+  },
+  {
+    id: "g-4",
+    src: WEDDING_IMAGES.memory5,
+    title: "Ánh Mắt Trao Lời Yêu",
+    caption: "Một ánh nhìn dịu dàng, thay cho ngàn lời muốn nói.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+
+
+  {
+    id: "g-5",
+    src: WEDDING_IMAGES.memory15,
+    title: "Cùng Nhau Qua Tháng Năm",
+    caption: "Mong rằng những khoảnh khắc đẹp sẽ còn tiếp nối trên chặng đường dài.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+
+  {
+    id: "g-6",
+    src: WEDDING_IMAGES.memory8,
+    title: "Nụ Cười Ngày Hạnh Phúc",
+    caption: "Niềm vui được nhân đôi khi có những người thân yêu cùng sẻ chia.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+
+
+  {
+    id: "g-7",
+    src: WEDDING_IMAGES.memory14,
+    title: "Mãi Là Ngày Đặc Biệt",
+    caption: "Một kỷ niệm đẹp sẽ luôn ở lại trong trái tim của hai chúng mình.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+  {
+    id: "g-8",
+    src: WEDDING_IMAGES.memory11,
+    title: "Khoảnh Khắc Bên Nhau",
+    caption: "Những giây phút giản dị nhưng đầy ắp yêu thương.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+  {
+    id: "g-9",
+    src: WEDDING_IMAGES.memory13,
+    title: "Bên Nhau Mãi Mãi",  
+  caption: "Hạnh phúc là khi được nắm tay nhau đi qua mọi mùa nắng mưa.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+  {
+    id: "g-10",
+    src: WEDDING_IMAGES.memory16,
+    title: "Hạnh Phúc Bên Nhau",
+    caption: "Mỗi khoảnh khắc bên nhau đều là một kỷ niệm đáng nhớ.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+  {
+    id: "g-11",
+    src: WEDDING_IMAGES.memory12,
+    title: "Tình Yêu Vĩnh Cửu",
+    caption: "Một tình yêu bền chặt, vượt qua mọi thử thách và thời gian.",
+    aspect: "portrait",
+    objectPosition: "center",
+  },
+  {
+    id: "g-12",
+    src: WEDDING_IMAGES.memory17,
+    title: "Khoảnh Khắc Đáng Nhớ",
+    caption: "Những khoảnh khắc giản dị nhưng đầy ắp yêu thương.",
+    aspect: "portrait",
+    objectPosition: "center",
+  }
   
 ];
 
@@ -364,9 +511,9 @@ export const BANK_GIFTS: BankGiftInfo[] = [
     sideLabel: 'Mừng Cưới Nhà Gái',
     holderName: 'VO NGUYEN KIM THU',
     bankName: 'Vietcombank',
-    bankCode: 'VCB',
+    bankCode: 'vcb',
     accountNumber: '0601000538887',
-    branch: 'TP. Hồ Chí Minh',
+    branch: 'Đồng Tháp',
     note: 'Nội dung: Tên bạn + Chúc mừng Kim Thư & Đặng Đờ Dư',
     qrCodeUrl: '/src/assets/images/qrcodau.png',
   },
@@ -375,9 +522,9 @@ export const BANK_GIFTS: BankGiftInfo[] = [
     sideLabel: 'Mừng Cưới Nhà Trai',
     holderName: 'DANG DO DU',
     bankName: 'MB Bank',
-    bankCode: 'MB',
+    bankCode: 'mb',
     accountNumber: '7110127955283',
-    branch: 'An Giang',
+    branch: 'Đồng Tháp',
     note: 'Nội dung: Tên bạn + Chúc mừng Đặng Đờ Dư & Kim Thư',
     qrCodeUrl: '/src/assets/images/qrchure.png',
   },
