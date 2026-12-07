@@ -110,7 +110,7 @@ export const COUPLE_INFO = {
     parents: {
       father: 'Ông Võ Thanh Phong',
       mother: 'Bà Nguyễn Kim Soa',
-      address: 'Ấp long tả, xã Long Khánh, tỉnh Đồng Tháp',
+      address: 'Ấp Long Thạnh A, xã Long Khánh, tỉnh Đồng Tháp',
       weddingDate: 'Thứ Bảy, 19 . 12 . 2026',
     },
     portrait: WEDDING_IMAGES.bride,
@@ -124,7 +124,7 @@ export const COUPLE_INFO = {
     parents: {
       father: 'Ông Đặng Đờ Guôl',
       mother: 'Bà Nguyễn Thị Tuốt',
-      address: 'Ấp long tả, xã Long Khánh, tỉnh Đồng Tháp',
+      address: 'Ấp Long Tả, xã Long Khánh, tỉnh Đồng Tháp',
       weddingDate: 'Chủ Nhật, 20 . 12 . 2026',
     },
     portrait: WEDDING_IMAGES.groom,
@@ -152,8 +152,8 @@ export const CEREMONY_VENUES: CeremonyVenueInfo[] = [
     address: 'Ấp long tả, xã Long Khánh, tỉnh Đồng Tháp',
     note: 'Tổ chức thân mật tại Tư gia Nhà Gái với không gian hoa tươi và đón tiếp chu đáo.',
     mapsUrl:
-    "https://www.google.com/maps/dir/?api=1&destination=10.805648%2C105.284702",
-    coordinatesLabel: "10.805648, 105.284702",
+    "https://www.google.com/maps/dir/?api=1&destination=10.804315%2C105.290197",
+    coordinatesLabel: "10.804315, 105.290197",
 
   },
   {

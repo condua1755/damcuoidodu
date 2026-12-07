@@ -72,7 +72,7 @@ export function Countdown() {
   const handleDownloadIcs = () => {
     downloadWeddingIcs({
       title: `${activeVenue.ceremonyTitle} · ${COUPLE_INFO.bride.shortName} & ${COUPLE_INFO.groom.shortName}`,
-      description: `Trân trọng kính mời bạn tham dự ${activeVenue.ceremonyTitle} tại ${activeVenue.address}.`,
+      description: `Trân trọng kính mời quý khách tham dự ${activeVenue.ceremonyTitle} tại ${activeVenue.address}.`,
       location: `${activeVenue.sideTitle} — ${activeVenue.address}`,
       startIso: activeVenue.isoStart,
       endIso: activeVenue.isoEnd,
@@ -692,7 +692,7 @@ export function Countdown() {
             {/* Countdown footer */}
             <p className="mt-5 text-center text-[10px] leading-relaxed text-[#CBB99F]/75 lg:text-left">
               {remaining.isPast
-                ? "Cảm ơn bạn đã đồng hành cùng ngày vui của chúng tôi."
+                ? "Cảm ơn quý khách đã đồng hành cùng ngày vui của chúng tôi."
                 : `Đang đếm ngược đến ${activeVenue.ceremonyTitle.toLowerCase()}.`}
             </p>
 
