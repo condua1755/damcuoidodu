@@ -149,7 +149,7 @@ export const CEREMONY_VENUES: CeremonyVenueInfo[] = [
     timeLabel: 'Bắt đầu từ 10 giờ',
     isoStart: COUPLE_INFO.brideWeddingDateIso,
     isoEnd: COUPLE_INFO.brideWeddingEndIso,
-    address: 'Ấp long tả, xã Long Khánh, tỉnh Đồng Tháp',
+    address: 'Ấp Long Thạnh A, xã Long Khánh, tỉnh Đồng Tháp',
     note: 'Tổ chức thân mật tại Tư gia Nhà Gái với không gian hoa tươi và đón tiếp chu đáo.',
     mapsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=10.804315%2C105.290197",
@@ -165,7 +165,7 @@ export const CEREMONY_VENUES: CeremonyVenueInfo[] = [
     timeLabel: 'Bắt đầu từ 10 giờ',
     isoStart: COUPLE_INFO.groomWeddingDateIso,
     isoEnd: COUPLE_INFO.groomWeddingEndIso,
-    address: 'Ấp long tả, xã Long Khánh, tỉnh Đồng Tháp',
+    address: 'Ấp Long Tả, xã Long Khánh, tỉnh Đồng Tháp',
     note: 'Tổ chức ấm cúng tại Tư gia Nhà Trai, có khu vực đỗ xe rộng rãi ngay trước cổng.',
     mapsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=10.814029%2C105.307656",
